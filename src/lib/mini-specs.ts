@@ -15,3 +15,5 @@ export function getSpec(kind: string, lang: string): MiniSpec {
   if (!f) throw new Error(`Mini-simulateur inconnu : ${kind} (créer src/lib/minis/${kind}.ts)`);
   return f(lang === 'en' ? 'en' : 'nl');
 }
+/** Sujets décrits (tests/trame-2026-11-26c.test.ts : chaque spec part de params.exemple). */
+export const KINDS = () => Object.keys(MINIS);

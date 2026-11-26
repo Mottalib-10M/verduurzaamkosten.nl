@@ -1,4 +1,6 @@
-/** Is de woning klaar voor een volledig elektrische warmtepomp ? Bouwjaartabel en isolatieniveaus van Milieu Centraal. */
+/** Site : `glas` est un choix en boutons sans valeur d'avance (1 = ja, 2 = nee), sinon les lignes « Nog te doen » de l'exemple
+ * s'affichaient sous un en-tête qui attendait une saisie.
+ * Is de woning klaar voor een volledig elektrische warmtepomp ? Bouwjaartabel en isolatieniveaus van Milieu Centraal. */
 import { warmtepompKlaar, P } from '../engine';
 import { T, eur, V, jaNee, mcDatum, type L } from './_kit';
 import type { MiniSpec } from '../mini-types';
@@ -9,7 +11,7 @@ export default (l: L): MiniSpec => ({
   exemple: () => P.exemple.description[l],
   inputs: [
     { id: 'bouwjaar', label: T(l, 'Bouwjaar van de woning', 'Year the house was built'), def: V.bouwjaar, max: 2026 },
-    { id: 'glas', label: T(l, 'Overal HR++-, triple- of vacuümglas?', 'HR++, triple or vacuum glazing everywhere?'), def: 0, options: jaNee(l) },
+    { id: 'glas', label: T(l, 'Overal HR++-, triple- of vacuümglas?', 'HR++, triple or vacuum glazing everywhere?'), def: 0, choisir: T(l, 'Beantwoord de vraag over het glas', 'Answer the glazing question'), options: [{ value: '1', label: T(l, 'Ja', 'Yes') }, { value: '2', label: T(l, 'Nee', 'No') }] },
     { id: 'dak', label: T(l, 'Dak geïsoleerd (13 cm of meer)?', 'Roof insulated (13 cm or more)?'), def: 0, options: jaNee(l), avance: true },
     { id: 'spouw', label: T(l, 'Spouwmuur geïsoleerd?', 'Cavity wall insulated?'), def: 1, options: jaNee(l), avance: true },
     { id: 'vloer', label: T(l, 'Vloer geïsoleerd (13 cm of meer)?', 'Floor insulated (13 cm or more)?'), def: 0, options: jaNee(l), avance: true },
