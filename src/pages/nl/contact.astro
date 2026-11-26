@@ -1,0 +1,22 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'nl';
+---
+<PageLayout title={`Contact – ${SITE_NAMES[lang]}`} description="Schrijf de uitgever van Verduurzaamkosten: een gewijzigd bedrag melden, een verkeerd samengevatte regel, een vraag over de methode, de rekenhulp insluiten." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Contact</h1>
+    <p>Eén adres, elke week gelezen: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Wij zijn geen installateur en geen RVO: vragen over uw aanvraag of beschikking stelt u aan RVO.</p>
+    <h2>Een fout melden</h2>
+    <p>Noem het bedrag en de bron die is gewijzigd, of stuur de link van de rekenhulp, die alleen uw invoer bevat. Stuur geen facturen, beschikkingen of persoonsgegevens: die hebben wij niet nodig. Hoe wij een melding behandelen, staat in het <a href={route('editorial', lang)}>redactiebeleid</a>.</p>
+    <h2>Wat wij niet kunnen doen</h2>
+    <p>Wij geven geen persoonlijk advies, beoordelen geen offertes, vragen geen subsidie voor u aan en bevelen geen installateur aan. Voor uw situatie zijn RVO, een energieadviseur of uw installateur het aanspreekpunt.</p>
+    <h2>De rekenhulp insluiten</h2>
+    <p>Energiecoöperaties, gemeenten, verenigingen van eigenaars en blogs kunnen de rekenhulp gratis met een iframe insluiten. De code staat bij <a href={route('widget', lang)}>rekenhulp insluiten</a>.</p>
+    <h2>Uitgever</h2>
+    <LegalIdentity lang={lang} />
+    <p>{AUTHOR_NAME} is verantwoordelijk voor de inhoud van {SITE_NAMES[lang]}; de volledige gegevens staan in het <a href={route('terms', lang)}>colofon</a>. Bijgewerkt: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

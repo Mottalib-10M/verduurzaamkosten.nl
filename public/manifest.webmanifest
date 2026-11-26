@@ -1,0 +1,21 @@
+{
+ "name": "Verduurzaamkosten",
+ "short_name": "Verduurzaamkosten",
+ "description": "Wat kost verduurzamen u netto? Warmtepomp, isolatie, glas en dakkapel na ISDE, 2026 naast 2027, met de bedragen van RVO. Zonder offerteformulier.",
+ "start_url": "/nl/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#AE4A00",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

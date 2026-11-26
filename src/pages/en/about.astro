@@ -1,0 +1,26 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, AUTHOR_ROLE } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
+import { displayDate } from '../../lib/format';
+import { P } from '../../lib/engine/params';
+const lang = 'en';
+---
+<PageLayout title="ISDE calculators for Dutch homes: about Verduurzaamkosten" description="Who publishes Verduurzaamkosten, where the figures for the ISDE grant, insulation, heat pumps, glazing and VAT come from, what we are not, how to report errors." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path: route('about', lang) }])]} breadcrumbs={[{ label: 'About' }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">About Verduurzaamkosten</h1></header>
+  <div class="prose prose-slate max-w-none">
+    <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
+    <p>Verduurzaamkosten is published by {AUTHOR_NAME}. The site answers the question everyone holding a quote for a heat pump, insulation or new glazing in the Netherlands has: what does this cost me net, after the ISDE grant, and does that change in 2027?</p>
+    <h2>Why this site exists</h2>
+    <p>The answer is spread over many pages: the amounts and conditions at RVO, the heat pump list per model, Milieu Centraal’s averages, the VAT rate for insulation at the Tax Administration. The planned changes for 2027 make it harder still: if you buy now and install later, you want to know which amount applies. We put those pieces together and show every step.</p>
+    <h2>Where the figures come from</h2>
+    <p>Every amount comes from an official source or from Milieu Centraal, read on {displayDate(P.retrieved_at, 'en-GB')} and cited on each page. We show the 2027 amounts as provisional until the rules are adopted. How the calculations work is in the <a href={route('method', lang)}>method</a>.</p>
+    <h2>What we are not</h2>
+    <p>{AUTHOR_NAME} is not an installer, not an energy adviser and not a government body. We request no quotes for you and pass on no data. Our results are calculations from your inputs: only RVO’s decision is binding.</p>
+    <h2>Funding and data</h2><p>The site is free and needs no account. We take no commission and use no affiliate links. The calculation runs in your browser: nothing you type is sent. Should advertising ever appear, it will never sit above the calculator and never as a recommendation.</p>
+    <h2>In Dutch</h2><p>Every page also exists in Dutch, the language of the quotes, invoices and RVO forms you will deal with.</p>
+    <h2>Write to us</h2><p>An amount has changed, a calculation differs from your decision letter, a rule is summarised wrongly: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. See also the <a href={route('editorial', lang)}>editorial policy</a> and the <a href={route('terms', lang)}>legal notice</a>.</p>
+    <p class="text-sm text-navy-700">Values read on <time datetime={P.retrieved_at}>{displayDate(P.retrieved_at, 'en-GB')}</time>.</p>
+  </div>
+</PageLayout>

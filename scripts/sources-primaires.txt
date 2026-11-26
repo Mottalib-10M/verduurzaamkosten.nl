@@ -1,0 +1,4 @@
+# RVO (Rijksdienst voor Ondernemend Nederland) voert de ISDE uit en beheert de Meldcodelijst en de energielabelregels.
+rvo.nl
+# IPLO is het Informatiepunt Leefomgeving van de Rijksoverheid en legt het Besluit bouwwerken leefomgeving uit (dakkapel).
+iplo.nl

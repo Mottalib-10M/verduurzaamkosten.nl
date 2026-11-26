@@ -1,0 +1,27 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, REVIEW_CYCLE_MONTHS, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'nl';
+---
+<PageLayout title={`Redactiebeleid – ${SITE_NAMES[lang]}`} description="Waar de bedragen voor ISDE, isolatie en btw vandaan komen, wie ervoor instaat, hoe vaak ze worden gecontroleerd, hoe 2027 telt en wat er bij een fout gebeurt." lang={lang} noindex={true} breadcrumbs={[{ label: 'Redactiebeleid' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Redactiebeleid en correcties</h1>
+    <p>Een verkeerd bedrag leidt tot een verkeerde beslissing: te vroeg of te laat kopen, een subsidie die lager uitvalt, een offerte die duurder lijkt dan hij is. Hier staat waar onze cijfers vandaan komen en wat wij doen als er een niet klopt.</p>
+    <h2>Verantwoordelijkheid</h2><p>{AUTHOR_NAME} staat in voor elk bedrag, elke berekening en elke regel die hier wordt samengevat. Een bedrag dat niet overeenkomt met de bron meldt u aan <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>Alleen gecontroleerde bronnen</h2>
+    <ul>
+      <li><strong>Subsidie</strong>: de pagina’s van RVO over de ISDE en de Meldcodelijst.</li>
+      <li><strong>Kosten en besparing</strong>: Milieu Centraal, de onafhankelijke voorlichter die door de overheid wordt gefinancierd.</li>
+      <li><strong>Btw</strong>: de Belastingdienst. <strong>Dakkapel</strong>: IPLO. <strong>Energielabel</strong>: RVO en de Rijksoverheid.</li>
+    </ul>
+    <p>Geen bedrag komt van een forum, een installateur of een andere rekenhulp. Wat alleen als voornemen bestaat, zoals de ISDE-bedragen voor 2027, noemen wij voorlopig, met de datum waarop wij het hebben gecontroleerd. Waar geen betrouwbare bron bestaat, noemen wij geen bedrag.</p>
+    <h2>Geen aanbeveling, geen provisie</h2><p>Wij bevelen geen installateur, merk of energieleverancier aan, en niemand heeft betaald om hier genoemd te worden. Er zijn geen affiliate-links.</p>
+    <h2>Controles voor publicatie</h2><p>De ISDE-formules, de verdubbeling, de grenzen per maatregel en de tabellen van Milieu Centraal zijn tests; een update die ze niet doorstaat, wordt geblokkeerd.</p>
+    <h2>Bijwerken</h2><p>De bedragen worden opnieuw gelezen bij elke wijziging bij de bron, bij de definitieve regeling voor 2027 en ten minste elke {REVIEW_CYCLE_MONTHS} maanden; de datum staat op elke pagina.</p>
+    <h2>Omgaan met fouten</h2>
+    <ol><li>Controle bij de bron.</li><li>Correctie van het parameterbestand, nieuwe test.</li><li>Nieuwe datum op de betrokken pagina’s.</li></ol>
+    <h2>Onafhankelijkheid</h2><p>Geen zakelijke band met een installateur, isolatiebedrijf, leverancier of netbeheerder. Zo’n band zou openlijk worden vermeld.</p>
+    <p>Zie ook de <a href={route('method', lang)}>methode</a>. Bijgewerkt: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

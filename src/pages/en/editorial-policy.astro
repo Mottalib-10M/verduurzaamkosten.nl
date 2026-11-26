@@ -1,0 +1,27 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, REVIEW_CYCLE_MONTHS, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title={`Editorial policy – ${SITE_NAMES[lang]}`} description="Where our ISDE, insulation and VAT figures come from, who stands behind them, how often they are checked, how 2027 is handled and what happens when one is wrong." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Editorial policy and corrections</h1>
+    <p>A wrong amount leads to a wrong decision: buying too early or too late, a grant that turns out lower, a quote that looks dearer than it is. Here is where our figures come from and what we do when one is wrong.</p>
+    <h2>Responsibility</h2><p>{AUTHOR_NAME} stands behind every amount, every calculation and every rule summarised here. Report an amount that does not match its source to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>Checked sources only</h2>
+    <ul>
+      <li><strong>Grants</strong>: RVO’s pages on the ISDE and its heat pump list.</li>
+      <li><strong>Cost and savings</strong>: Milieu Centraal, the independent, government-funded energy advice centre.</li>
+      <li><strong>VAT</strong>: the Dutch Tax Administration. <strong>Dormers</strong>: IPLO. <strong>Energy label</strong>: RVO and the central government.</li>
+    </ul>
+    <p>No amount comes from a forum, an installer or another calculator. What exists only as a plan, such as the 2027 ISDE amounts, we call provisional, with the date we checked it. Where no reliable source exists, we give no amount.</p>
+    <h2>No recommendation, no commission</h2><p>We recommend no installer, brand or energy supplier, and nobody has paid to be mentioned here. There are no affiliate links.</p>
+    <h2>Checks before publication</h2><p>The ISDE formulas, the doubling, the limits per measure and Milieu Centraal’s tables are tests; an update that fails them is blocked.</p>
+    <h2>Updates</h2><p>Amounts are reread whenever the source changes, when the final 2027 rules appear and at least every {REVIEW_CYCLE_MONTHS} months; the date is on every page.</p>
+    <h2>Handling errors</h2>
+    <ol><li>Check against the source.</li><li>Fix the parameter file, add a test.</li><li>New date on the pages concerned.</li></ol>
+    <h2>Independence</h2><p>No business tie to an installer, insulation company, supplier or grid operator. Any such tie would be disclosed.</p>
+    <p>See also the <a href={route('method', lang)}>method</a>. Updated: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

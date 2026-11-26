@@ -1,0 +1,20 @@
+{
+ "accent": "#AE4A00",
+ "symbol": "VK",
+ "variants": [
+  {
+   "file": "og-nl.png",
+   "title": "Verduurzamen 2026 of 2027\nwat kost het u netto?",
+   "subtitle": "Warmtepomp · isolatie · glas · dakkapel · laadpaal · energielabel",
+   "badge": "ISDE-bedragen RVO, 2026 en 2027",
+   "brand": "Verduurzaamkosten"
+  },
+  {
+   "file": "og-en.png",
+   "title": "Home upgrades in the Netherlands\nnet cost in 2026 or 2027",
+   "subtitle": "Heat pump · insulation · glazing · dormer · EV charger · energy label",
+   "badge": "RVO ISDE amounts, 2026 and 2027",
+   "brand": "Verduurzaamkosten"
+  }
+ ]
+}
