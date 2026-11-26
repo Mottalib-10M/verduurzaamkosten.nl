@@ -71,7 +71,7 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
             className={`rounded-lg border px-3 py-2 text-sm font-medium ${oui ? 'border-accent-600 bg-accent-600 text-white' : 'border-navy-300 bg-white text-navy-800 hover:border-accent-500'}`}>{o.label}</button>); })}</div></fieldset>
     : i.options
     ? <SelectField key={i.id} id={fid(i.id)} label={i.label} value={String(v[i.id])} onChange={(x) => set(i.id)(Number(x))} options={optionsDe(i)!} help={i.help} />
-    : <NumberField key={i.id} id={fid(i.id)} label={i.label} value={v[i.id]} onChange={set(i.id)} unit={i.unit} max={i.max} decimals={i.decimals} help={i.help} lang={lang} />);
+    : <NumberField key={i.id} id={fid(i.id)} label={i.label} value={v[i.id]} onChange={set(i.id)} unit={i.unit} max={i.max} decimals={i.decimals} help={i.help} lang={lang} groupe={!/jaar$/.test(i.id)} />); // Site : une année s'écrit « 2014 », pas « 2.014 » (la trame ne passe pas `groupe`)
   const lien: [string, string] | undefined = out?.go ?? (href && spec.cta ? [`${spec.cta} →`, href] : undefined);
   const enExemple = champsExemple(visibles).length > 0 && resultatExemple(touched);
   const bouton = 'font-medium text-accent-700 underline underline-offset-2 hover:text-accent-800';

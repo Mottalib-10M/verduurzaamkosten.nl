@@ -1,0 +1,26 @@
+01 / → /nl/
+02 menu ☰ ouvert (rubriques dépliées)
+01 même page, replis ouverts (« 01-accueil-replis-… »)
+03 /nl/warmtepomp-kosten/
+03 même page, replis ouverts (« 03-nl-warmtepomp-kosten-replis-… »)
+04 /nl/isde-subsidie/
+04 même page, replis ouverts (« 04-nl-isde-subsidie-replis-… »)
+05 /nl/isolatie/
+05 même page, replis ouverts (« 05-nl-isolatie-replis-… »)
+06 /nl/warmtepomp/
+06 même page, replis ouverts (« 06-nl-warmtepomp-replis-… »)
+07 /nl/dakkapel/
+07 même page, replis ouverts (« 07-nl-dakkapel-replis-… »)
+08 /nl/energielabel-aanvragen/
+08 même page, replis ouverts (« 08-nl-energielabel-aanvragen-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+09 /nl/warmtepomp-kosten/ (gestes : taper=#outil-wpkosten-prijs=7400 · taper=#outil-wpkosten-kw=5)
+09 même page, replis ouverts (« 09-nl-warmtepomp-kosten-7400-5-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+10 /nl/spouwmuurisolatie/ (gestes : taper=#outil-spouw-m2=45 · taper=#outil-spouw-prijs=1100 · ouvrir=[data-repli] · choisir=#outil-spouw-type=0)
+10 même page, replis ouverts (« 10-nl-spouwmuurisolatie-45-1100-data-repli--replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+11 /nl/hybride-warmtepomp/ (gestes : taper=#outil-hybride-gas=2300 · choisir=#outil-hybride-type=3 · choisir=#outil-hybride-niveau=0 · ouvrir=[data-repli] · taper=#outil-hybride-prijs=6900)
+11 même page, replis ouverts (« 11-nl-hybride-warmtepomp-2300-3-0-data-repl-replis-… »)
+12 /nl/energielabel-aanvragen/ (gestes : cliquer=[data-choix=1] · taper=#outil-label-jaar=2014)
+12 même page, replis ouverts (« 12-nl-energielabel-aanvragen-1-2014-replis-… »)
