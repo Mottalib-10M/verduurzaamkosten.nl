@@ -33,6 +33,7 @@ export default (l: L): MiniSpec => ({
         [T(l, 'Wat blokkeert', 'What blocks it'), x.blokkades.map((b) => REDEN[b][l === 'en' ? 1 : 0]).join(', ') || T(l, 'niets', 'nothing')],
         [T(l, 'Maten', 'Limits'), T(l, `hoogte tot ${num(d.max_hoogte, l, 2)} m; onderkant ${num(d.onder_min, l, 1)} tot ${num(d.onder_max, l)} m boven de voet; meer dan ${num(d.nok_min, l, 1)} m onder de nok en van de zijkanten`, `height up to ${num(d.max_hoogte, l, 2)} m; bottom ${num(d.onder_min, l, 1)} to ${num(d.onder_max, l)} m above the eaves; over ${num(d.nok_min, l, 1)} m below the ridge and from the sides`)],
       ],
+      alert: v.gezicht === 1 && x.vrij ? T(l, 'In een rijksbeschermd stads- of dorpsgezicht alleen vergunningvrij als het achterdakvlak niet naar een openbare weg of pad is gekeerd.', 'In a nationally protected townscape, permit-free only if the rear slope does not face a public road or path.') : undefined,
       note: T(l, 'Het technische deel is altijd vergunningvrij; de bouwregels gelden wel.', 'The technical part is always permit-free; building rules still apply.'),
       sources: T(l, `Toets: ${x.artikel}; uitzonderingen Bbl art. 2.30, bruidsschat art. 22.28 (IPLO).`, `Test: ${x.artikel}; exceptions Bbl art. 2.30, bruidsschat art. 22.28 (IPLO).`),
     };

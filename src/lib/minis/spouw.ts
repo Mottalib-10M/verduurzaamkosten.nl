@@ -25,7 +25,7 @@ export default (l: L): MiniSpec => ({
         [T(l, 'Terugverdientijd', 'Payback'), jaren(terugverdientijd(n, m.m3 * V.gasprijs), l)],
       ],
       alert: x.teKlein ? T(l, `Minder dan ${num(P.isde.isolatie.spouw.min, l)} m²: geen ISDE.`, `Under ${num(P.isde.isolatie.spouw.min, l)} m²: no ISDE.`) : x.afgetopt ? T(l, `ISDE tot ${num(P.isde.isolatie.spouw.max, l)} m².`, `ISDE up to ${num(P.isde.isolatie.spouw.max, l)} m².`) : undefined,
-      note: T(l, `Eis: Rd minstens ${num(P.isde.isolatie.spouw.rd, l, 1)}. UF-schuim krijgt geen ISDE meer.`, `Requirement: Rd of at least ${num(P.isde.isolatie.spouw.rd, l, 1)}. UF foam no longer qualifies.`),
+      note: T(l, `Eis: isolatiewaarde (Rd) minstens ${num(P.isde.isolatie.spouw.rd, l, 1)}. UF-schuim krijgt geen ISDE meer.`, `Requirement: insulation value (Rd) of at least ${num(P.isde.isolatie.spouw.rd, l, 1)}. UF foam no longer qualifies.`),
     };
   },
 });

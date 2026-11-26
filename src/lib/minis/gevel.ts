@@ -27,7 +27,7 @@ export default (l: L): MiniSpec => ({
         [T(l, 'Terugverdientijd', 'Payback'), jaren(terugverdientijd(n, m3 * V.gasprijs), l)],
       ],
       alert: x.teKlein ? T(l, `Minder dan ${num(P.isde.isolatie.gevel.min, l)} m²: geen ISDE.`, `Under ${num(P.isde.isolatie.gevel.min, l)} m²: no ISDE.`) : binnen ? T(l, 'Binnenmuren en scheidingswanden tellen niet als gevel.', 'Interior and party walls do not count as facade.') : undefined,
-      note: T(l, `Eis: Rd minstens ${num(P.isde.isolatie.gevel.rd, l, 1)}. Besparing per m² afgeleid uit de hoekwoning van Milieu Centraal.`, `Requirement: Rd of at least ${num(P.isde.isolatie.gevel.rd, l, 1)}. Saving per m² derived from Milieu Centraal’s end-of-terrace example.`),
+      note: T(l, `Eis: isolatiewaarde (Rd) minstens ${num(P.isde.isolatie.gevel.rd, l, 1)}. Besparing per m² afgeleid uit de hoekwoning van Milieu Centraal.`, `Requirement: insulation value (Rd) of at least ${num(P.isde.isolatie.gevel.rd, l, 1)}. Saving per m² derived from Milieu Centraal’s end-of-terrace example.`),
     };
   },
 });

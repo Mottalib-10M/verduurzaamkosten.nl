@@ -4,7 +4,7 @@ import { T, eur, voorlopig, mcDatum, V, jaNee, uiterlijk, maanden, type L } from
 import type { MiniSpec } from '../mini-types';
 const KEUZE = ['wp', 'spouw', 'gevel', 'dak', 'zolder', 'vloer', 'bodem', 'hrpp', 'triple_nieuw'] as const;
 export default (l: L): MiniSpec => ({
-  title: T(l, 'Wat kost uw maatregel netto na ISDE?', 'What does your upgrade cost after the ISDE grant?'),
+  title: T(l, 'Wat kost uw maatregel netto, na subsidie (ISDE)?', 'What does your upgrade cost after the ISDE grant?'),
   cta: T(l, 'Alle ISDE-regels voor een combinatie', 'All ISDE rules for a combination'),
   exemple: () => T(l, `${P.exemple.description.nl}; hybride warmtepomp van ${V.kw} kW tegen de gemiddelde prijs van Milieu Centraal (${mcDatum('mc_hybride', l)})`, `${P.exemple.description.en}; a ${V.kw} kW hybrid heat pump at Milieu Centraal’s average price (${mcDatum('mc_hybride', l)})`),
   inputs: [
@@ -30,8 +30,8 @@ export default (l: L): MiniSpec => ({
         [T(l, 'Netto in 2027', 'Net in 2027'), iso ? T(l, 'niet definitief', 'not final') : eur(netto(v.prijs, b), l)],
       ],
       alert: iso && a === 0 ? T(l, 'Onder het minimum aantal m²: geen ISDE.', 'Below the minimum area: no ISDE.') : undefined,
-      note: iso ? T(l, 'RVO noemt voor isolatie geen wijziging in 2027, maar de regeling 2027 is nog niet definitief.', 'RVO lists no change for insulation in 2027, but the 2027 rules are not final yet.') : T(l, `2027: ${voorlopig(l)}. Gekocht uiterlijk ${uiterlijk(l)} en in 2027 geplaatst: bedrag van 2026.`, `2027: ${voorlopig(l)}. Bought by ${uiterlijk(l)} and installed in 2027: the 2026 amount.`),
-      sources: T(l, 'RVO, ISDE woningeigenaren en « wat wijzigt er in 2026 / 2027 ».', 'RVO, ISDE for home owners and “what changes in 2026 / 2027”.'),
+      note: iso ? T(l, 'RVO noemt voor isolatie geen wijziging in 2027, maar de regeling 2027 is nog niet definitief.', 'RVO lists no change for insulation in 2027, but the 2027 rules are not final yet.') : T(l, `2027 is ${voorlopig(l)}. Gekocht uiterlijk ${uiterlijk(l)} en in 2027 geplaatst: bedrag van 2026.`, `2027 is ${voorlopig(l)}. Bought by ${uiterlijk(l)} and installed in 2027: the 2026 amount.`),
+      sources: T(l, 'RVO, ISDE woningeigenaren en “wat wijzigt er in 2026 / 2027”.', 'RVO, ISDE for home owners and “what changes in 2026 / 2027”.'),
     };
   },
 });

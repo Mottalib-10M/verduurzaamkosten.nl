@@ -23,7 +23,7 @@ export default (l: L): MiniSpec => ({
         [T(l, 'Netto bij plaatsing in 2027', 'Net if fitted in 2027'), eur(netto(v.prijs, b.bedrag), l)],
       ],
       alert: a.teKlein ? T(l, `Minder dan ${num(P.isde.glas.min, l)} m² glas: geen ISDE.`, `Under ${num(P.isde.glas.min, l)} m² of glass: no ISDE.`) : a.afgetopt ? T(l, `ISDE tot ${num(P.isde.glas.max, l)} m² glas.`, `ISDE up to ${num(P.isde.glas.max, l)} m² of glass.`) : undefined,
-      note: T(l, `2027: ${voorlopig(l)}. Isolerende panelen en deuren: alleen samen met HR++-, triple- of vacuümglas.`, `2027: ${voorlopig(l)}. Insulating panels and doors: only together with HR++, triple or vacuum glass.`),
+      note: T(l, `2027 is ${voorlopig(l)}. Isolerende panelen en deuren: alleen samen met HR++-, triple- of vacuümglas.`, `2027 is ${voorlopig(l)}. Insulating panels and doors: only together with HR++, triple or vacuum glass.`),
     };
   },
 });

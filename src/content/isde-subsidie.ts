@@ -16,7 +16,7 @@ export default defineGuide({
   miniHref: 'home',
   tool: 'mini',
   related: ['warmtepomp-kosten', 'spouwmuurisolatie', 'vloerisolatie', 'kozijnen-vervangen'],
-  sources: ['isde_iso', 'isde_wp', 'isde_2026', 'isde_2027'],
+  sources: ['isde_iso', 'isde_wp', 'isde_2026', 'isde_2027', 'isde_woning'],
   nl: {
     slug: 'isde-subsidie',
     nav: 'ISDE-subsidie',
@@ -40,7 +40,7 @@ ${tabelIso(H)}
       { q: 'Telt een warmtepomp als tweede maatregel?', a: `Ja, voor de isolatie. Combineert u isolatie binnen ${H.num(H.P.isde.aanvraag_maanden)} maanden met een warmtepomp, een zonneboiler of een aansluiting op een warmtenet, dan verdubbelt het basisbedrag van die isolatie. Het bedrag van de warmtepomp zelf verandert daardoor niet; dat hangt alleen af van type, vermogen en label.` },
       { q: 'Wanneer kan ik ISDE voor 2027 aanvragen?', a: `RVO opent het loket voor 2027 op ${opening27(H)} om twaalf uur. Aanvragen voor maatregelen uit 2026 kunnen ook daarna nog, zolang u binnen ${H.num(H.P.isde.aanvraag_maanden)} maanden na de uitvoering blijft. Het jaar van uitvoering en aankoop bepaalt welke bedragen gelden.` },
       { q: 'Geldt de ISDE ook voor een nieuwbouwhuis?', a: `Niet voor een recent huis. De woning moet gebouwd zijn vóór ${H.date(H.P.isde.bouwjaar_voor)}, of u moet aantonen dat de omgevingsvergunning vóór ${H.date(H.P.isde.vergunning_voor)} is aangevraagd. Voor oudere huizen gelden de bedragen in de tabel, zowel voor isolatie als voor een warmtepomp.` },
-      { q: 'Krijg ik ISDE als ik huur?', a: `Deze bedragen gelden voor woningeigenaren die zelf in de woning wonen of gaan wonen. Voor zakelijke gebruikers heeft RVO aparte pagina’s met eigen voorwaarden. Een huurder die zelf wil verduurzamen, overlegt eerst met de verhuurder. Deze rekenhulp rekent alleen met de bedragen en regels voor woningeigenaren.` },
+      { q: 'Krijg ik ISDE als ik huur?', a: `De ISDE is er volgens RVO voor eigenaar-bewoners: u bent eigenaar van de woning en woont er zelf. Voor zakelijke gebruikers heeft RVO aparte pagina’s met eigen voorwaarden. Een huurder die zelf wil verduurzamen, overlegt eerst met de verhuurder. Deze rekenhulp rekent alleen met de bedragen en regels voor woningeigenaren.` },
     ],
   },
   en: {
@@ -66,7 +66,7 @@ ${tabelIso(H)}
       { q: 'Does a heat pump count as the second measure?', a: `Yes, for the insulation. Combine insulation within ${H.num(H.P.isde.aanvraag_maanden)} months with a heat pump, a solar water heater or a district heating connection, and the base amount for that insulation doubles. The heat pump’s own amount does not change; it depends only on type, output and label.` },
       { q: 'When can I apply for ISDE in 2027?', a: `RVO opens applications for 2027 on ${opening27(H)} at noon. Applications for work done in 2026 can still be made after that, as long as you stay within ${H.num(H.P.isde.aanvraag_maanden)} months of the work. The year of the work and of the purchase decides which amounts apply.` },
       { q: 'Does ISDE cover a newly built house?', a: `Not a recent one. The house must have been built before ${H.date(H.P.isde.bouwjaar_voor)}, or you must show that the planning permit was applied for before ${H.date(H.P.isde.vergunning_voor)}. For older houses the amounts in the table apply, both for insulation and for a heat pump.` },
-      { q: 'Can I get ISDE as a tenant?', a: `These amounts apply to home owners who live in the house or are about to. For business users RVO has separate pages with their own conditions. A tenant who wants to make upgrades should first talk to the landlord. This calculator only uses the amounts and rules for home owners.` },
+      { q: 'Can I get ISDE as a tenant?', a: `RVO says the ISDE is for owner-occupiers: you own the home and live in it yourself. For business users RVO has separate pages with their own conditions. A tenant who wants to make upgrades should first talk to the landlord. This calculator only uses the amounts and rules for home owners.` },
     ],
   },
 });

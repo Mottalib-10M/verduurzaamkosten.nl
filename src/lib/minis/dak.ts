@@ -23,7 +23,7 @@ export default (l: L): MiniSpec => ({
         [T(l, 'Dak netto na ISDE', 'Roof net after ISDE'), eur(netto(v.prijs, d.bedrag), l)],
       ],
       alert: T(l, 'Dak en zoldervloer in één ruimte: ISDE voor één van de twee.', 'Roof and attic floor in the same space: ISDE for only one.'),
-      note: T(l, `Eis voor beide: Rd minstens ${num(P.isde.isolatie.dak.rd, l, 1)}. Dakkapel of opbouw: geen ISDE voor de extra oppervlakte.`, `Requirement for both: Rd of at least ${num(P.isde.isolatie.dak.rd, l, 1)}. Dormer or extension: no ISDE for the added area.`),
+      note: T(l, `Eis voor beide: isolatiewaarde (Rd) minstens ${num(P.isde.isolatie.dak.rd, l, 1)}. Dakkapel of opbouw: geen ISDE voor de extra oppervlakte.`, `Requirement for both: insulation value (Rd) of at least ${num(P.isde.isolatie.dak.rd, l, 1)}. Dormer or extension: no ISDE for the added area.`),
     };
   },
 });

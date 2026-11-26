@@ -25,7 +25,7 @@ export default (l: L): MiniSpec => ({
         [T(l, 'Terugverdientijd', 'Payback'), jaren(terugverdientijd(n, m.m3 * V.gasprijs), l)],
       ],
       alert: x.teKlein ? T(l, `Minder dan ${num(P.isde.isolatie.vloer.min, l)} m²: geen ISDE.`, `Under ${num(P.isde.isolatie.vloer.min, l)} m²: no ISDE.`) : x.afgetopt ? T(l, `ISDE tot ${num(P.isde.isolatie.vloer.max, l)} m².`, `ISDE up to ${num(P.isde.isolatie.vloer.max, l)} m².`) : undefined,
-      note: T(l, `Eis: Rd minstens ${num(P.isde.isolatie.vloer.rd, l, 1)}, uitgevoerd door een bedrijf.`, `Requirement: Rd of at least ${num(P.isde.isolatie.vloer.rd, l, 1)}, fitted by a contractor.`),
+      note: T(l, `Eis: isolatiewaarde (Rd) minstens ${num(P.isde.isolatie.vloer.rd, l, 1)}, uitgevoerd door een bedrijf.`, `Requirement: insulation value (Rd) of at least ${num(P.isde.isolatie.vloer.rd, l, 1)}, fitted by a contractor.`),
     };
   },
 });

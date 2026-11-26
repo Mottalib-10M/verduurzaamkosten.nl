@@ -9,9 +9,9 @@ export default (l: L): MiniSpec => ({
   exemple: () => T(l, `${P.exemple.description.nl}: ${V.spouw_m2} m² spouwmuur en ${V.vloer_m2} m² vloer`, `${P.exemple.description.en}: ${V.spouw_m2} m² of cavity wall and ${V.vloer_m2} m² of floor`),
   inputs: [
     { id: 'm1', label: T(l, 'Eerste maatregel', 'First measure'), def: 1, options: namen(l).map((label, i) => ({ value: String(i), label })).slice(1) },
-    { id: 'a1', label: T(l, 'Oppervlakte', 'Area'), def: V.spouw_m2, unit: 'm²', max: 1000 },
+    { id: 'a1', label: T(l, 'Oppervlakte eerste maatregel', 'Area of the first measure'), def: V.spouw_m2, unit: 'm²', max: 1000 },
     { id: 'm2', label: T(l, 'Tweede maatregel', 'Second measure'), def: 5, options: namen(l).map((label, i) => ({ value: String(i), label })) },
-    { id: 'a2', label: T(l, 'Oppervlakte', 'Area'), def: V.vloer_m2, unit: 'm²', max: 1000, showIf: (v) => v.m2 > 0 },
+    { id: 'a2', label: T(l, 'Oppervlakte tweede maatregel', 'Area of the second measure'), def: V.vloer_m2, unit: 'm²', max: 1000, showIf: (v) => v.m2 > 0 },
     { id: 'wp', label: T(l, `Warmtepomp binnen ${maanden} maanden?`, `Heat pump within ${maanden} months?`), def: 0, options: jaNee(l), avance: true },
     { id: 'bio', label: T(l, 'Biobased isolatiemateriaal?', 'Bio-based insulation material?'), def: 0, options: jaNee(l), avance: true },
   ],

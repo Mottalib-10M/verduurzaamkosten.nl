@@ -10,7 +10,7 @@ export default (l: L): MiniSpec => ({
   exemple: () => T(l, `${P.exemple.description.nl}; label uit 2018, geen monument`, `${P.exemple.description.en}; label issued in 2018, not a listed building`),
   inputs: [
     { id: 'sit', label: T(l, 'Wat gaat u doen?', 'What are you doing?'), def: 0, choisir: T(l, 'Kies uw situatie', 'Choose your situation'), options: [T(l, 'Verkopen', 'Selling'), T(l, 'Nieuw verhuren', 'Letting to a new tenant'), T(l, 'Huurcontract verlengen', 'Renewing a lease'), T(l, 'Grote renovatie (25 % of meer)', 'Major renovation (25% or more)'), T(l, 'Niets hiervan', 'None of these')].map((label, i) => ({ value: String(i + 1), label })) },
-    { id: 'jaar', label: T(l, 'Jaar van uw huidige label (0 = geen)', 'Year of your current label (0 = none)'), def: P.exemple.valeurs.labeljaar, max: 2026 },
+    { id: 'jaar', label: T(l, 'Jaar van uw huidige energielabel (0 als u er geen heeft)', 'Year of your current energy label (0 if you have none)'), def: P.exemple.valeurs.labeljaar, max: 2026 },
     { id: 'monument', label: T(l, 'Monument?', 'Listed building?'), def: 0, options: jaNee(l), avance: true },
   ],
   run: (v) => {

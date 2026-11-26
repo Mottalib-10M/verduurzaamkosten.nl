@@ -8,7 +8,7 @@ export default (l: L): MiniSpec => ({
   exemple: () => T(l, `${P.exemple.description.nl}; hybride van ${V.kw} kW tegen de gemiddelde prijs van Milieu Centraal (${mcDatum('mc_hybride', l)})`, `${P.exemple.description.en}; a ${V.kw} kW hybrid at Milieu Centraal’s average price (${mcDatum('mc_hybride', l)})`),
   inputs: [
     { id: 'prijs', label: T(l, 'Prijs in uw offerte, inclusief btw', 'Price in your quote, including VAT'), def: P.mc.hybride.prijs, unit: '€', max: 200000, remember: 'vk-prijs' },
-    { id: 'kw', label: T(l, 'Vermogen volgens de Meldcodelijst', 'Output per the RVO heat pump list'), def: V.kw, unit: 'kW', max: 70, decimals: 1 },
+    { id: 'kw', label: T(l, 'Vermogen van de warmtepomp', 'Heat pump output'), help: T(l, 'Staat in uw offerte, of in de lijst met warmtepompen van RVO (Meldcodelijst)', 'In your quote, or on RVO’s heat pump list (Meldcodelijst)'), def: V.kw, unit: 'kW', max: 70, decimals: 1 },
     { id: 'aplus', label: T(l, 'Energielabel A+++?', 'A+++ energy label?'), def: 0, options: jaNee(l), avance: true },
     { id: 'slim', label: T(l, 'Slimme aansturing (EEBus, S2 of Matter)?', 'Smart control (EEBus, S2 or Matter)?'), def: 0, options: jaNee(l), avance: true },
     { id: 'eerste', label: T(l, 'Uw eerste warmtepomp?', 'Your first heat pump?'), def: 1, options: jaNee(l), avance: true },
@@ -27,9 +27,9 @@ export default (l: L): MiniSpec => ({
         [T(l, 'Gekocht en geplaatst in 2027 (voorlopig)', 'Bought and installed in 2027 (provisional)'), later],
       ],
       alert: n.bedrag < a.bedrag && !n.tweedeOnbekend ? T(l, `Wachten tot 2027 kost u ${eur(a.bedrag - n.bedrag, l)} subsidie, tenzij u uiterlijk ${uiterlijk(l)} koopt.`, `Waiting until 2027 costs you ${eur(a.bedrag - n.bedrag, l)} in grant, unless you buy by ${uiterlijk(l)}.`) : undefined,
-      note: T(l, `Alleen lucht-water en hybride. Water-water en bodem: zie het bedrag van uw model in de Meldcodelijst. 2027: ${voorlopig(l)}.`, `Air-to-water and hybrid only. Water-to-water and ground source: see your model’s amount in the RVO list. 2027: ${voorlopig(l)}.`),
-      details: [[T(l, 'Startbedrag 2026', 'Base amount 2026'), eur(a.start, l)], [T(l, 'Per kW 2026', 'Per kW 2026'), eur(a.perKw, l)], [T(l, 'Bonus A+++ / slim in 2027', 'A+++ / smart bonus in 2027'), `${eur(n.label, l)} / ${eur(n.slim, l)}`]],
-      sources: T(l, 'RVO, « ISDE: wat wijzigt er in 2026 » en « in 2027 »; Meldcodelijst.', 'RVO, “ISDE: what changes in 2026” and “in 2027”; heat pump list.'),
+      note: T(l, `Alleen lucht-water en hybride. Water-water en bodem: zie het bedrag van uw model in de Meldcodelijst. 2027 is ${voorlopig(l)}.`, `Air-to-water and hybrid only. Water-to-water and ground source: see your model’s amount in the RVO list. 2027 is ${voorlopig(l)}.`),
+      details: [[T(l, 'Startbedrag 2026', 'Base amount 2026'), eur(a.start, l)], [T(l, 'Bedrag voor het vermogen 2026', 'Amount for the output 2026'), eur(a.perKw, l)], [T(l, 'Bonus A+++ / slim in 2027', 'A+++ / smart bonus in 2027'), `${eur(n.label, l)} / ${eur(n.slim, l)}`]],
+      sources: T(l, 'RVO, “ISDE: wat wijzigt er in 2026” en “in 2027”; Meldcodelijst.', 'RVO, “ISDE: what changes in 2026” and “in 2027”; heat pump list.'),
     };
   },
 });

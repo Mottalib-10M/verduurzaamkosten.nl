@@ -12,7 +12,7 @@ export const jaarOpts = (l: L) => [{ value: '2026', label: T(l, 'In 2026', 'In 2
 /** « 7,4 jaar » ; « niet terug » sans économie. */
 export const jaren = (x: number, l: L) => (Number.isFinite(x) ? `${num(x, l, 1)} ${T(l, 'jaar', 'years')}` : T(l, 'niet terugverdiend', 'never paid back'));
 /** Mention 2027 voorlopig, toujours avec la date de la page RVO. */
-export const voorlopig = (l: L) => T(l, `voorlopig: voornemen van RVO, pagina gecontroleerd op ${displayDate(P.sources.isde_2027.published, 'nl-NL')}`, `provisional: RVO’s planned change, page checked on ${displayDate(P.sources.isde_2027.published, 'en-GB')}`);
+export const voorlopig = (l: L) => T(l, `voorlopig, want het is nog een voornemen van RVO; pagina gecontroleerd op ${displayDate(P.sources.isde_2027.published, 'nl-NL')}`, `provisional, as it is still RVO’s plan; page checked on ${displayDate(P.sources.isde_2027.published, 'en-GB')}`);
 /** Voorbeeldprijs van Milieu Centraal, met datum van de pagina. */
 export const mcDatum = (k: keyof typeof P.sources, l: L) => displayDate((P.sources[k] as { published?: string }).published ?? P.retrieved_at, l === 'en' ? 'en-GB' : 'nl-NL');
 export const V = P.exemple.valeurs;
