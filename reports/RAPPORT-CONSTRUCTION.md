@@ -112,3 +112,9 @@ Plan de test : `reports/PLAN-TEST.md`.
 
 ### État après relecture (2026-11-26)
 `npm run build` : 56 pages, 0 erreur. `npx vitest run` : 6 fichiers, 153 tests verts. `npm run check:statique` : code 0 (check-sources 26 sources, 0 morte ; check-seo 40/0 ; check-trame 55/0 ; check-liens 0 ; check-regles 0 ; check-motcle 0/36). Commit local, aucun remote. Navigateur : toujours jamais vu (interdit dans cette vague).
+
+## Phase de test, tour 01 (repris le 2026-11-27 après coupure) : VALIDÉ
+- Reprise : passage navigateur + captures du 27/11 00:09 déjà sorti à 0 (après le correctif `captures.mjs` a9fa674, sur le code de 917bfe9, `src/` inchangé depuis) : rien refait. build, vitest, tsc verts ; rapports commités (1376f8f). 6 captures relues (hauts de page avec les valeurs tapées, montants conformes au plan : 2 150 / 5 250 / 5 775 ; 1 092 €/an, 1 252 m³, 2 963 kWh).
+- 3 testeurs neufs (opus), lancés un par un. Notes C/F/U : Karin 8/7/7, Daan 7/8/8, Henk 7/6/7. Moyennes 7,3 / 7,0 / 7,3. `check-test-naif.py` : 0 défaut.
+- Principaux reproches (non corrigés, consigne d'un seul tour) : échéance 2026/2027 floue (signer le devis suffit-il ?) et absente de la page hybride ; page hybride figée à 4 kW ; sigles et hypothèses non expliqués (ISDE, RVO, A+++, EEBus). Détail : `reports/test-naif-2026-11-26-tour01/synthese.md`.
+- Défaut de factory vu : aucun nouveau dans le correctif C au navigateur (0 erreur JS, contrôles à 0). L'exemple commun « hoekwoning uit 1975 in Utrecht » s'affiche sur des calculs qui n'en dépendent pas (testeur 1).
