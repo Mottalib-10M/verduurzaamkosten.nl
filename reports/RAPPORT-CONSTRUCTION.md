@@ -127,7 +127,7 @@ Plan de test : `reports/PLAN-TEST.md`.
 - Tour 02 (opus, un par un) : Karin 8/7/8, Daan 8/8/9, Henk 7/6/7 → 7,7 / 7,0 / 8,0 (tour 01 : 7,3 / 7,0 / 7,3). check-test-naif 0 défaut. Aucune correction après le tour.
 - Défauts de factory : (1) `tests/trame-2026-11-27.test.ts` l. 84 (déjà connu) ; (2) `captures.mjs` (D4) : la « page voisine » des trois cas est toujours `/nl/dakisolatie/`, hors du sujet de deux testeurs ; (3) `check-test-naif.py` compte un `.pyc` régénéré par les contrôles comme « fichier modifié depuis la version testée » (`scripts/__pycache__/` suivi par git dans les sites) ; (4) règle D4 « tout ou exemple » : sur l'accueil, prix et kW repris de la mémoire s'affichent sous « Voorbeeld: … 4 kW » (choix de maatregel non retenu), lu comme une contradiction par 2 testeurs.
 
-## Tour 03 : erreur de fond ISDE 2027 + portage D6 à D9 (2026-11-27 soir) — EN COURS
+## Tour 03 : erreur de fond ISDE 2027 + portage D6 à D9 (2026-11-27 soir) : VALIDÉ
 
 ### Erreur de fond
 - Avant : sous les résultats, « Tekent u de offerte uiterlijk 31 december 2026, dan houdt u het bedrag van 2026 » (certain) ;
@@ -171,3 +171,14 @@ Plan de test : `reports/PLAN-TEST.md`.
   koopt) », slim « € 200 meer, alleen als u in 2027 koopt », eerste « Nee: geen startbedrag, alleen € 225 per kW » ; « terug van RVO »
   → « terug van de overheid » dans les lignes ; EP-online et Rd glosés ; accroche « als u hem pas in 2027 koopt ».
 - Contrôles : build 56 pages, tsc 0, vitest 246/246, check:statique 0. Commit d6f6702.
+- Navigateur + captures (check-puis-captures, port auto, sous verrou) : EXIT 0, 0 erreur JS (console.error compté). Vu à l'écran :
+  règle de transition identique sous les résultats (wpkosten, hybride, accueil) ; « vastgesteld in de Staatscourant van 27 november 2026 » ;
+  note spouw « € 6 per m² » ; accueil après le cas de Karin : « Uw antwoorden: Vermogen 5 kW · Prijs 7.400 €. Nog een voorbeeldwaarde:
+  Welke maatregel? » (D8, plus de « Voorbeeld … 4 kW » au-dessus de valeurs reprises) ; label : pastille « LET OP » lisible + « Ja, vraag
+  een nieuw label aan » ; dakkapel : boutons d'exemple enfoncés (Plat Ja, Monument Nee), verdict tu tant que le dakvlak n'est pas choisi ;
+  hybride : 6.900 € tapé hors repli.
+- Tour 03 (opus, 3 testeurs neufs) : Karin 8/8/8, Daan 8/8/8, Henk 7/8/7 → 7,7 / 8,0 / 7,7 (tour 02 : 7,7 / 7,0 / 8,0).
+  check-test-naif : 0 défaut. Aucune correction après le tour.
+- Défauts de factory vus : (1) libellé D6 « Nauwkeuriger berekenen: nog N gegevens » placé avant le résultat, lu comme « calcul pas fini »
+  (2 testeurs ; `src/components/calc/MiniSim.tsx`, repli rendu avant `[aria-live]`) ; (2) ligne D8 « Nog een voorbeeldwaarde: Welke
+  maatregel? » lue comme « mon calcul est un exemple » (`mini-etat.ts`, originesValeurs : un choix sans `remember` reste exemple).
