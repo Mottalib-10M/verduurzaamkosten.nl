@@ -1,12 +1,13 @@
 /** ISDE voor een combinatie : twee isolatiemaatregelen, eventueel met een warmtepomp. Verdubbeling, biobased bonus niet verdubbeld. */
 import { isdeIsolatie, MAATREGELEN, P } from '../engine';
-import { T, eur, V, jaNee, maanden, type L } from './_kit';
+import { T, eur, V, jaNee, maanden, aanvragen, type L } from './_kit';
 import type { MiniSpec } from '../mini-types';
 const namen = (l: L) => [T(l, 'Geen', 'None'), T(l, 'Spouwmuur', 'Cavity wall'), T(l, 'Gevel', 'Facade'), T(l, 'Dak', 'Roof'), T(l, 'Zoldervloer', 'Attic floor'), T(l, 'Vloer', 'Floor'), T(l, 'Bodem', 'Crawl-space ground')];
 export default (l: L): MiniSpec => ({
   title: T(l, 'Hoeveel ISDE voor uw combinatie?', 'How much ISDE for your combination?'),
   cta: T(l, 'Netto prijs van één maatregel', 'Net price of one upgrade'),
   exemple: () => T(l, `${P.exemple.description.nl}: ${V.spouw_m2} m² spouwmuur en ${V.vloer_m2} m² vloer`, `${P.exemple.description.en}: ${V.spouw_m2} m² of cavity wall and ${V.vloer_m2} m² of floor`),
+  ensuite: { ...aanvragen(l), texte: T(l, `Vraag de ISDE zelf aan bij RVO na elke maatregel, binnen ${maanden} maanden na de uitvoering, met de factuur en het betalingsbewijs.`, `Apply for the ISDE grant yourself at RVO after each measure, within ${maanden} months of the work, with the invoice and proof of payment.`) },
   inputs: [
     { id: 'm1', label: T(l, 'Eerste maatregel', 'First measure'), def: 1, options: namen(l).map((label, i) => ({ value: String(i), label })).slice(1) },
     { id: 'a1', label: T(l, 'Oppervlakte eerste maatregel', 'Area of the first measure'), def: V.spouw_m2, unit: 'm²', max: 1000 },
@@ -28,7 +29,6 @@ export default (l: L): MiniSpec => ({
         [namen(l)[v.m1], eur(x1.bedrag, l)],
         ...(x2 ? [[namen(l)[v.m2], eur(x2.bedrag, l)] as [string, string]] : []),
         [T(l, 'Basisbedrag verdubbeld', 'Base amount doubled'), dubbel ? T(l, 'ja', 'yes') : T(l, 'nee', 'no')],
-        [T(l, 'Aanvragen', 'Apply'), T(l, `binnen ${maanden} maanden na elke uitvoering`, `within ${maanden} months of each job`)],
       ],
       alert: zelfde ? T(l, 'Per soort isolatie krijgt u maar één keer ISDE.', 'You get ISDE only once per type of insulation.')
         : paar(k1, k2) ? T(l, 'Boven elkaar in dezelfde ruimte telt maar één van de twee.', 'Stacked in the same space, only one of the two counts.')

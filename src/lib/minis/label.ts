@@ -17,13 +17,15 @@ export default (l: L): MiniSpec => ({
     const s = SIT[v.sit - 1] ?? 'geen';
     const x = energielabel(s, v.jaar, v.monument === 1);
     const nogGeldig = x.geldigTot > Number(P.retrieved_at.slice(0, 4));
+    const rvo: [string, string] = [T(l, 'Energielabel bij RVO', 'Energy label at RVO'), P.sources.rvo_label.url];
     return {
       verdict: true,
-      head: [T(l, 'Energielabel verplicht?', 'Energy label required?'), x.plicht ? (nogGeldig ? T(l, 'Ja, uw label is nog geldig', 'Yes, your label is still valid') : T(l, 'Ja, vraag een nieuw label aan', 'Yes, request a new label')) : T(l, 'Nee, niet nu', 'No, not now')],
-      rows: [
-        [T(l, 'Geldig tot', 'Valid until'), x.geldigTot ? String(x.geldigTot) : T(l, 'geen label', 'no label')],
-        ...(x.sinds ? [[T(l, 'Plicht geldt sinds', 'Duty applies since'), displayDate(x.sinds, l === 'en' ? 'en-GB' : 'nl-NL')] as [string, string]] : []),
-      ],
+      reponse: x.plicht ? (nogGeldig ? T(l, 'Ja, uw label is nog geldig', 'Yes, your label is still valid') : T(l, 'Ja, vraag een nieuw label aan', 'Yes, request a new label')) : T(l, 'Nee, niet nu', 'No, not now'),
+      head: [T(l, 'Geldig tot', 'Valid until'), x.geldigTot ? `${x.geldigTot}${nogGeldig ? '' : T(l, ' (verlopen)', ' (expired)')}` : T(l, 'geen label', 'no label')],
+      ensuite: !x.plicht ? { texte: T(l, 'U hoeft nu niets te doen; bij verkoop, verhuur of een grote renovatie wel.', 'Nothing to do now; you will need one on sale, letting or a major renovation.') }
+        : nogGeldig ? { texte: T(l, 'U hoeft nu geen nieuw label aan te vragen.', 'You do not need to request a new label now.'), lien: rvo }
+        : { texte: T(l, 'Vraag een energieadviseur om een nieuw label: hij neemt de woning op en bepaalt de prijs.', 'Ask an energy adviser for a new label: they inspect the house and set the price.'), lien: rvo },
+      rows: x.sinds ? [[T(l, 'Plicht geldt sinds', 'Duty applies since'), displayDate(x.sinds, l === 'en' ? 'en-GB' : 'nl-NL')]] : [],
       note: T(l, `Een label is ${P.energielabel.geldig_jaren} jaar geldig, van A++++ tot G, en staat in EP-online.`, `A label is valid for ${P.energielabel.geldig_jaren} years, from A++++ to G, and is recorded in EP-online.`),
     };
   },

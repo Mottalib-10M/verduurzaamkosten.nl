@@ -1,11 +1,12 @@
 /** Laadpaal thuis : vermogen volgens aansluiting en boordlader, laadtijd voor de kilometers van een dag (Milieu Centraal). */
 import { laden, kwhPer100MC, P } from '../engine';
-import { T, num, V, mcDatum, type L } from './_kit';
+import { T, num, V, mcDatum, pad, type L } from './_kit';
 import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Welke laadpaal past bij uw aansluiting?', 'Which charger suits your connection?'),
   cta: T(l, 'Wat kost de installatie?', 'What does installation cost?'),
   exemple: () => T(l, `${P.exemple.description.nl}; ${V.km} km per dag, boordlader van ${num(P.mc.laadpaal.kw_3x25, l)} kW`, `${P.exemple.description.en}; ${V.km} km a day, ${num(P.mc.laadpaal.kw_3x25, l)} kW on-board charger`),
+  ensuite: { texte: T(l, 'Laat de laadpaal op een eigen groep plaatsen door een erkende installateur; reken de kosten na.', 'Have the charger fitted on its own circuit by an approved installer; check the cost.'), lien: [T(l, 'Kosten van de installatie', 'Installation cost'), pad('laadpaal-installeren', l)] },
   inputs: [
     { id: 'aansluiting', label: T(l, 'Uw aansluiting in de meterkast', 'Your connection in the meter cupboard'), def: 0, choisir: T(l, 'Kies uw aansluiting', 'Choose your connection'), options: [{ value: '1', label: T(l, '1 fase (meestal 1x25A)', 'Single phase (usually 1x25A)') }, { value: '2', label: T(l, '3 fasen (3x25A)', 'Three phase (3x25A)') }] },
     { id: 'km', label: T(l, 'Kilometers per dag', 'Kilometres a day'), def: V.km, unit: 'km', max: 1000 },

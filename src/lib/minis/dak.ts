@@ -1,6 +1,6 @@
 /** Dak of zoldervloer : ISDE van elk, netto, niet beide in dezelfde ruimte. */
 import { isdeIsolatie, netto, P } from '../engine';
-import { T, eur, num, V, mcDatum, type L } from './_kit';
+import { T, eur, num, V, mcDatum, aanvragen, type L } from './_kit';
 import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Dak of zoldervloer isoleren?', 'Insulate the roof or the attic floor?'),
@@ -16,12 +16,14 @@ export default (l: L): MiniSpec => ({
     const d = isdeIsolatie('dak', v.dakm2), z = isdeIsolatie('zolder', v.zolderm2);
     const wonen = v.zolder === 1;
     return {
-      head: [T(l, 'Advies', 'Advice'), wonen ? T(l, 'Isoleer het dak', 'Insulate the roof') : T(l, 'Zoldervloer volstaat', 'The attic floor will do')],
-      rows: [
+      reponse: wonen ? T(l, 'Isoleer het dak', 'Insulate the roof') : T(l, 'Zoldervloer volstaat', 'The attic floor will do'),
+      head: wonen ? [T(l, 'U betaalt netto voor het dak, na ISDE', 'You pay net for the roof, after ISDE'), eur(netto(v.prijs, d.bedrag), l)] : [T(l, 'ISDE zoldervloer', 'ISDE attic floor'), eur(z.bedrag, l)],
+      ensuite: { ...aanvragen(l), texte: `${wonen ? T(l, 'Vraag offertes voor dakisolatie.', 'Get quotes for roof insulation.') : T(l, 'Vraag offertes voor zoldervloerisolatie.', 'Get quotes for attic floor insulation.')} ${aanvragen(l).texte}` },
+      details: [
         [T(l, `ISDE dak (${num(P.isde.isolatie.dak.per_m2, l, 2)} €/m²)`, `ISDE roof (€${num(P.isde.isolatie.dak.per_m2, l, 2)}/m²)`), eur(d.bedrag, l)],
         [T(l, `ISDE zoldervloer (${num(P.isde.isolatie.zolder.per_m2, l, 2)} €/m²)`, `ISDE attic floor (€${num(P.isde.isolatie.zolder.per_m2, l, 2)}/m²)`), eur(z.bedrag, l)],
-        [T(l, 'Dak netto na ISDE', 'Roof net after ISDE'), eur(netto(v.prijs, d.bedrag), l)],
       ],
+      rows: wonen ? [[T(l, 'U betaalt de aannemer', 'You pay the contractor'), eur(v.prijs, l)], [T(l, 'Daarna terug van RVO (ISDE)', 'Then back from RVO (ISDE)'), eur(d.bedrag, l)]] : [],
       alert: T(l, 'Dak en zoldervloer in één ruimte: ISDE voor één van de twee.', 'Roof and attic floor in the same space: ISDE for only one.'),
       note: T(l, `Eis voor beide: isolatiewaarde (Rd) minstens ${num(P.isde.isolatie.dak.rd, l, 1)}. Dakkapel of opbouw: geen ISDE voor de extra oppervlakte.`, `Requirement for both: insulation value (Rd) of at least ${num(P.isde.isolatie.dak.rd, l, 1)}. Dormer or extension: no ISDE for the added area.`),
     };

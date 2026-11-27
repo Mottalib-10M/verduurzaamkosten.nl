@@ -6,6 +6,7 @@ export default (l: L): MiniSpec => ({
   title: T(l, 'Uw dakkapel, alles bij elkaar', 'Your dormer, all costs together'),
   cta: T(l, 'Heeft u een vergunning nodig?', 'Do you need a permit?'),
   exemple: () => T(l, `${P.exemple.description.nl}; prijs en leges vult u zelf in`, `${P.exemple.description.en}; you enter the price and fees`),
+  ensuite: { texte: T(l, 'Vraag de leges op bij uw gemeente (legesverordening of leges-rekenhulp) voordat u de offerte tekent.', 'Ask your council for the permit fee (fee bylaw or fee calculator) before you sign the quote.') },
   inputs: [
     { id: 'prijs', label: T(l, 'Prijs in uw offerte, inclusief btw', 'Price in your quote, including VAT'), def: 0, unit: '€', max: 200000 },
     { id: 'vergunning', label: T(l, 'Vergunning nodig?', 'Permit needed?'), def: 0, options: jaNee(l) },

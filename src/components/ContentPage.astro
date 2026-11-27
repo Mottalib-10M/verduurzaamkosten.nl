@@ -12,6 +12,7 @@ import { route, ROUTES, type Locale } from '../i18n/routes';
 import { label } from '../i18n/nav';
 import { t } from '../i18n/ui';
 import { pageById } from '../lib/guides';
+import { exempleEnLigne } from '../lib/exemple-page';
 import { helpers } from '../lib/helpers';
 import { P } from '../lib/engine/params';
 import { articleSchema, faqSchema, breadcrumbSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
@@ -24,7 +25,9 @@ const ui = t(lang);
 const path = route(page.id, lang);
 const H = helpers(lang);
 // Ordre d'affichage : outil ou résumé, corps, FAQ.
-const resume = x.resume(H).replace(/<[^>]+>/g, ''); // Clamp rend du texte brut
+// Exemple chiffré entre <!--ex--> et <!--/ex--> : étiqueté et caché à la 1re saisie dans l'outil de la page (trame D4, exempleEnLigne).
+const brutResume = x.resume(H);
+const resume = page.mini && brutResume.includes('<!--ex-->') ? exempleEnLigne(brutResume, page.mini, lang) : brutResume.replace(/<[^>]+>/g, ''); // Clamp rend du texte brut
 const parts = x.body(H).split(/<!--mini:([A-Za-z0-9_]+)-->/);
 const faqs = x.faqs(H).map((f) => ({ ...f, q: f.q.replace(/<[^>]+>/g, ''), a: f.a.replace(/<[^>]+>/g, '') })); // FAQ rendue en texte brut
 const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, lang }), webPageSchema({ name: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: x.nav, path }])];

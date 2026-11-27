@@ -1,6 +1,6 @@
 /** Kruipruimte : vloer- of bodemisolatie volgens de hoogte (vuistregel Milieu Centraal), met ISDE van elk. */
 import { isdeIsolatie, kruipruimteVloer, P } from '../engine';
-import { T, eur, num, V, mcDatum, type L } from './_kit';
+import { T, eur, num, V, mcDatum, pad, aanvragen, type L } from './_kit';
 import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Vloer of bodem isoleren?', 'Insulate the floor or the ground?'),
@@ -16,9 +16,10 @@ export default (l: L): MiniSpec => ({
     const s = (m3: number) => (m3 / P.mc.vloer_hoek_m2) * v.m2;
     return {
       verdict: true,
-      head: [T(l, 'Wat past', 'What fits'), kan ? T(l, 'Vloerisolatie kan', 'Floor insulation fits') : T(l, 'Bodemisolatie', 'Ground insulation')],
+      reponse: kan ? T(l, 'Vloerisolatie kan', 'Floor insulation fits') : T(l, 'Bodemisolatie', 'Ground insulation'),
+      head: [T(l, 'ISDE vloer · bodem', 'ISDE floor · ground'), `${eur(vloer.bedrag, l)} · ${eur(bodem.bedrag, l)}`],
+      ensuite: kan ? { texte: T(l, 'Reken uw offerte voor vloerisolatie netto uit.', 'Work out your floor insulation quote net.'), lien: [T(l, 'Vloerisolatie netto', 'Floor insulation net'), pad('vloerisolatie', l)] } : aanvragen(l),
       rows: [
-        [T(l, 'ISDE vloer · bodem', 'ISDE floor · ground'), `${eur(vloer.bedrag, l)} · ${eur(bodem.bedrag, l)}`],
         [T(l, 'Gas minder per jaar, vloer · bodem', 'Less gas per year, floor · ground'), `${num(s(P.mc.vloer.hoek[2]), l)} · ${num(s(P.mc.bodem_hoek[2]), l)} m³`],
       ],
       alert: T(l, 'Vloer en bodem boven elkaar: ISDE voor één van de twee.', 'Floor and ground stacked: ISDE for only one of the two.'),

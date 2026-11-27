@@ -6,6 +6,7 @@ export default (l: L): MiniSpec => ({
   title: T(l, 'Wat kost uw laadpaal geplaatst?', 'What does your charger cost installed?'),
   cta: T(l, 'Welke laadpaal past?', 'Which charger suits you?'),
   exemple: () => T(l, `${P.exemple.description.nl}; bovenkant van de bandbreedte van Milieu Centraal (${mcDatum('mc_laden', l)})`, `${P.exemple.description.en}; top of Milieu Centraal’s range (${mcDatum('mc_laden', l)})`),
+  ensuite: { texte: T(l, 'Laat de laadpaal op een eigen groep met een eigen zekering plaatsen door een erkende installateur.', 'Have the charger fitted on its own circuit with its own fuse by an approved installer.') },
   inputs: [
     { id: 'prijs', label: T(l, 'Laadpaal en installatie, inclusief btw', 'Charger and installation, including VAT'), def: P.mc.laadpaal.max, unit: '€', max: 50000 },
     { id: 'verzwaring', label: T(l, 'Verzwaring door de netbeheerder', 'Connection upgrade by the grid operator'), def: 0, unit: '€', max: 50000, help: T(l, 'Bedrag uit de offerte van uw netbeheerder; 0 als het niet nodig is', 'Amount in your grid operator’s quote; 0 if not needed') },
@@ -21,7 +22,6 @@ export default (l: L): MiniSpec => ({
         [T(l, `Milieu Centraal: ${eur(mc.min, l)} tot ${eur(mc.max, l)}`, `Milieu Centraal: ${eur(mc.min, l)} to ${eur(mc.max, l)}`), plek],
         [T(l, 'ISDE', 'ISDE'), T(l, 'geen: een laadpaal valt er niet onder', 'none: chargers are not covered')],
       ],
-      note: T(l, 'Een laadpaal komt op een eigen groep met een eigen zekering in de meterkast, geplaatst door een erkende installateur.', 'A charger goes on its own circuit with its own fuse, fitted by an approved installer.'),
     };
   },
 });
