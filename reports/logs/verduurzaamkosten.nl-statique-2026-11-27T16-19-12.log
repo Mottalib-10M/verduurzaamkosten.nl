@@ -1,0 +1,129 @@
+
+> verduurzaamkosten.nl@0.1.0 check:statique
+> python3 scripts/check-code.py . && npm run build && npx --no-install tsc --noEmit && npx vitest run && node scripts/typo-nbsp.mjs dist --check && node scripts/check-legal.mjs && python3 scripts/check-seo.py . && python3 scripts/check-unique.py . && python3 scripts/check-trame.py . && python3 scripts/check-liens.py . && node scripts/check-sources.mjs . && python3 scripts/check-simulateurs.py . && python3 scripts/check-hreflang.py . && python3 scripts/check-anglais.py . && python3 scripts/check-portefeuille.py . && python3 scripts/check-cookies.py . && node scripts/check-droits.mjs . && node scripts/check-copie.mjs . && python3 scripts/check-regles.py . && python3 scripts/check-motcle.py . && python3 scripts/check-charte.py . && python3 scripts/check-reste-autre-site.py . && bash $HOME/Documents/GitHub/_trame/test-naif/relever-statique.sh .
+
+check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
+
+> verduurzaamkosten.nl@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+16:19:16 [types] Generated 65ms
+16:19:16 [build] output: "static"
+16:19:16 [build] mode: "static"
+16:19:16 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/verduurzaamkosten.nl/dist/
+16:19:16 [build] Collecting build info...
+16:19:16 [build] ✓ Completed in 113ms.
+16:19:16 [build] Building static entrypoints...
+16:19:20 [vite] ✓ built in 3.63s
+16:19:21 [vite] ✓ built in 1.16s
+16:19:21 [build] Rearranging server assets...
+
+ generating static routes 
+16:19:21   ├─ /404.html (+14ms) 
+16:19:21   ├─ /embed/net-price/index.html (+27ms) 
+16:19:21   ├─ /embed/netto-prijs/index.html (+11ms) 
+16:19:21   ├─ /en/about/index.html (+9ms) 
+16:19:21   ├─ /en/contact/index.html (+8ms) 
+16:19:21   ├─ /en/cookies/index.html (+7ms) 
+16:19:21   ├─ /en/editorial-policy/index.html (+9ms) 
+16:19:21   ├─ /en/legal-notice/index.html (+14ms) 
+16:19:21   ├─ /en/method/index.html (+10ms) 
+16:19:21   ├─ /en/privacy/index.html (+6ms) 
+16:19:21   ├─ /en/widget/index.html (+4ms) 
+16:19:21   ├─ /en/isde-grant/index.html (+19ms) 
+16:19:21   ├─ /en/heat-pump/index.html (+9ms) 
+16:19:21   ├─ /en/heat-pump-cost/index.html (+13ms) 
+16:19:21   ├─ /en/hybrid-heat-pump/index.html (+13ms) 
+16:19:21   ├─ /en/heat-pump-water-heater/index.html (+6ms) 
+16:19:21   ├─ /en/insulation/index.html (+5ms) 
+16:19:21   ├─ /en/cavity-wall-insulation/index.html (+8ms) 
+16:19:21   ├─ /en/facade-insulation/index.html (+5ms) 
+16:19:21   ├─ /en/floor-insulation/index.html (+8ms) 
+16:19:21   ├─ /en/crawl-space-insulation/index.html (+6ms) 
+16:19:21   ├─ /en/roof-insulation/index.html (+5ms) 
+16:19:21   ├─ /en/window-replacement/index.html (+5ms) 
+16:19:21   ├─ /en/dormer-permit/index.html (+5ms) 
+16:19:21   ├─ /en/dormer-cost/index.html (+5ms) 
+16:19:21   ├─ /en/home-ev-charger/index.html (+5ms) 
+16:19:21   ├─ /en/ev-charger-installation/index.html (+6ms) 
+16:19:21   ├─ /en/energy-label/index.html (+4ms) 
+16:19:21   ├─ /en/index.html (+10ms) 
+16:19:21   ├─ /nl/colofon/index.html (+5ms) 
+16:19:21   ├─ /nl/contact/index.html (+8ms) 
+16:19:21   ├─ /nl/cookies/index.html (+4ms) 
+16:19:21   ├─ /nl/methode/index.html (+5ms) 
+16:19:21   ├─ /nl/over-ons/index.html (+5ms) 
+16:19:21   ├─ /nl/privacy/index.html (+4ms) 
+16:19:21   ├─ /nl/redactiebeleid/index.html (+3ms) 
+16:19:21   ├─ /nl/widget/index.html (+5ms) 
+16:19:21   ├─ /nl/isde-subsidie/index.html (+12ms) 
+16:19:21   ├─ /nl/warmtepomp/index.html (+10ms) 
+16:19:21   ├─ /nl/warmtepomp-kosten/index.html (+106ms) 
+16:19:21   ├─ /nl/hybride-warmtepomp/index.html (+41ms) 
+16:19:21   ├─ /nl/warmtepompboiler/index.html (+7ms) 
+16:19:21   ├─ /nl/isolatie/index.html (+9ms) 
+16:19:21   ├─ /nl/spouwmuurisolatie/index.html (+6ms) 
+16:19:21   ├─ /nl/gevelisolatie/index.html (+4ms) 
+16:19:21   ├─ /nl/vloerisolatie/index.html (+9ms) 
+16:19:21   ├─ /nl/kruipruimte-isoleren/index.html (+18ms) 
+16:19:21   ├─ /nl/dakisolatie/index.html (+26ms) 
+16:19:21   ├─ /nl/kozijnen-vervangen/index.html (+7ms) 
+16:19:21   ├─ /nl/dakkapel/index.html (+6ms) 
+16:19:21   ├─ /nl/dakkapel-kosten/index.html (+5ms) 
+16:19:21   ├─ /nl/laadpaal-thuis/index.html (+6ms) 
+16:19:21   ├─ /nl/laadpaal-installeren/index.html (+4ms) 
+16:19:21   ├─ /nl/energielabel-aanvragen/index.html (+4ms) 
+16:19:21   ├─ /nl/index.html (+9ms) 
+16:19:21   ├─ /index.html (+9ms) 
+16:19:21 ✓ Completed in 649ms.
+
+16:19:21 [build] ✓ Completed in 5.55s.
+16:19:21 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+16:19:21 [build] 56 page(s) built in 5.71s
+16:19:21 [build] Complete!
+typo-nbsp: 6 espace(s) rendue(s) insécable(s) dans 4 page(s)
+check-snippets : 40 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
+
+ RUN  v4.1.12 /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/verduurzaamkosten.nl
+
+
+ Test Files  10 passed (10)
+      Tests  210 passed (210)
+   Start at  16:19:31
+   Duration  1.71s (transform 4.51s, setup 0ms, import 6.24s, tests 1.99s, environment 1ms)
+
+typo-nbsp: 0 espace(s) à corriger dans 0 page(s)
+typo-nbsp: 0 décimale(s) avec un point dans une langue à virgule
+typo-nbsp: 0 pourcentage(s) écrit(s) mal placé(s) : « 20 % » là où la langue écrit « 20% », ou après le nombre en turc, qui écrit « %20 » (souvent dans un composant React : corriger la source)
+typo-nbsp: 0 mot(s) français sans accent ou avec un accent faux
+Identité légale complète, aucune mention provisoire.
+. : 40 pages indexables, 0 à corriger
+
+. : 40 pages comparées, 0 paire(s) trop proches, 0 question(s) recyclée(s)
+
+. : 55 pages, 0 à corriger, 0 question(s) de FAQ recyclée(s)
+. : 59 pages, 0 cible(s) morte(s), 0 lien(s) a corriger, 0 route(s) vide(s)
+check-sources: 26 source(s) (26 vivante(s) il y a moins de 24 h, non redemandée(s)), 0 morte(s), 0 injoignable(s), 0 bloquée(s) aux robots
+. : 36 page(s) de contenu, 0 sans simulateur, 0 défaut(s) d'outil (doublon, citation)
+. : 40 pages, 40 avec hreflang, 0 à corriger
+. : 20 page(s) en langue locale, 0 sans version anglaise
+check-portefeuille : 0 paragraphe(s) copiés, 0 site(s) du portefeuille liés, 59 sites comparés.
+check-cookies : 0 défaut (57 pages, Clarity sur 0, GA4 sur 0, langues en, nl)
+check-droits : 55 page(s) lues dans dist ; licences citées : aucune ; workflow planifié : non
+  (a) liens soumis à autorisation (citer l’organisme sans lien : titre, adresse en texte, date) : 0
+  (b) relais juridique présenté comme officiel (lien vers le texte officiel, ou « relais non officiel ») : 0
+  (c) copie web.archive.org présentée comme officielle (écrire « copie archivée du JJ/MM/AAAA ») : 0
+  (d) attribution de licence absente du pied de page : 0
+  (e) promesse de mise à jour sans workflow planifié (écrire « lu le JJ/MM/AAAA, mise à jour manuelle ») : 0
+check-droits : 0 défaut
+check-copie : sans objet (pas de data/textes-sources/*.txt)
+  trame        ok         site le plus proche : vorlagenrechner.de (29 % de blocs en commun)
+  chiffres     ok         date de mise à jour visible · 3 source(s) officielle(s) liée(s)
+  credibilite  ok         À propos lié · méthode liée
+  reseau       ok         liens vers : aucun site du portefeuille
+  publicite    ok         0 emplacement(s) publicitaire(s) sur l’accueil
+check-regles : 319 accueils comparés, 0 règle(s) KO ou à revoir
+check-motcle : 0/36 page(s) où le terme-clé du titre manque {}
+check-charte : 48 fichier(s), 24 couleur(s) de la charte, 0 couple(s) fond / texte trop pâle(s)
+check-reste-autre-site : 18 page(s) de service et légales, 0 reste(s) d’un autre site
+relever-statique : check:statique vert relevé pour cb01d1c (reports/logs/.statique-ok)
