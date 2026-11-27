@@ -86,3 +86,27 @@ Attendus (à relire sur l'écran du haut de chaque cas) :
 2. Daan : **864 €** ; ISDE 236 € ; Details : ISDE avec une 2e maatregel 472 € ; « Tussenwoning » enfoncé.
 3. Henk : besparing ≈ 1.090 €/an ; lignes installateur 6.900 €, ISDE (4 kW) 1.925 € ; alerte d'échéance (≈ 420 € de moins
    en 2027, voorlopig) ; puis label : « Ja, vraag een nieuw label aan », « Geldig tot 2024 (verlopen) ».
+
+## Tour 03 (erreur de fond ISDE 2027 + portage D6 à D9, 2026-11-27 soir) — gestes et attendus
+
+Mêmes cas qu'au tour 02. Le prix du devis de la page hybride n'est plus dans le repli (tapé directement).
+
+```sh
+cd ~/Documents/GitHub
+bash _trame/test-naif/check-puis-captures.sh a-publier/Mottalib-10M/verduurzaamkosten.nl auto \
+  a-publier/Mottalib-10M/verduurzaamkosten.nl/reports/test-naif-2026-11-27-tour03/captures \
+  --langue=nl-NL --site=verduurzaamkosten \
+  --neuf '/nl/warmtepomp-kosten/|taper=#outil-wpkosten-prijs=7400|taper=#outil-wpkosten-kw=5' \
+  --neuf '/nl/spouwmuurisolatie/|taper=#outil-spouw-m2=45|taper=#outil-spouw-prijs=1100|cliquer=#outil [data-boutons] button:has-text("Tussenwoning")' \
+  --neuf '/nl/hybride-warmtepomp/|taper=#outil-hybride-gas=2300|cliquer=#outil [data-boutons] button:has-text("Vrijstaand")|cliquer=#outil [data-boutons] button:has-text("Matig")|taper=#outil-hybride-prijs=6900' \
+        '/nl/energielabel-aanvragen/|cliquer=#outil [data-boutons] button:has-text("Verkopen")|taper=#outil-label-jaar=2014'
+```
+
+Attendus :
+1. Karin : **5.250 €** ; 7.400 € / 2.150 € / netto 2027 5.775 € (plus de « voorlopig ») ; alerte « Koopt u uiterlijk 31 december 2026
+   en gebeurt het werk in 2027, dan krijgt u het bedrag van 2026. Een getekende offerte uit 2026 telt als bewijs. Later kopen kost u 525 € » ;
+   note « De bedragen voor 2027 zijn vastgesteld in de Staatscourant van 27 november 2026 ». Accueil après ce cas : la ligne d'origine
+   des valeurs (D8) dit « Uw antwoorden … » pour prix et kW, et la maatregel reste un exemple.
+2. Daan : **864 €** ; ISDE 236 € ; note « Gebeurt het werk in 2027, dan is de ISDE hoger: 6 € per m² ».
+3. Henk : besparing ≈ 1.090 €/an ; 6.900 € tapé hors repli ; ISDE (4 kW) 1.925 € ; alerte d'échéance (420 € de moins) ;
+   label : pastille « Let op » + « Ja, vraag een nieuw label aan », « Geldig tot 2024 (verlopen) ».

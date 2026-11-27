@@ -126,3 +126,48 @@ Plan de test : `reports/PLAN-TEST.md`.
 - Contrôles : build 56 pages, tsc 0, vitest 210/210, check:statique 0 ; check-puis-captures EXIT 0, 0 erreur JS (commit cb01d1c, captures 8ebf6de).
 - Tour 02 (opus, un par un) : Karin 8/7/8, Daan 8/8/9, Henk 7/6/7 → 7,7 / 7,0 / 8,0 (tour 01 : 7,3 / 7,0 / 7,3). check-test-naif 0 défaut. Aucune correction après le tour.
 - Défauts de factory : (1) `tests/trame-2026-11-27.test.ts` l. 84 (déjà connu) ; (2) `captures.mjs` (D4) : la « page voisine » des trois cas est toujours `/nl/dakisolatie/`, hors du sujet de deux testeurs ; (3) `check-test-naif.py` compte un `.pyc` régénéré par les contrôles comme « fichier modifié depuis la version testée » (`scripts/__pycache__/` suivi par git dans les sites) ; (4) règle D4 « tout ou exemple » : sur l'accueil, prix et kW repris de la mémoire s'affichent sous « Voorbeeld: … 4 kW » (choix de maatregel non retenu), lu comme une contradiction par 2 testeurs.
+
+## Tour 03 : erreur de fond ISDE 2027 + portage D6 à D9 (2026-11-27 soir) — EN COURS
+
+### Erreur de fond
+- Avant : sous les résultats, « Tekent u de offerte uiterlijk 31 december 2026, dan houdt u het bedrag van 2026 » (certain) ;
+  dans les textes, « volgens het voornemen » et 2027 « voorlopig ».
+- Source relue le 2026-11-27 :
+  - https://www.rvo.nl/subsidies-financiering/isde/isde-wat-wijzigt-er-2027 , « De inhoud van deze pagina is gecontroleerd op
+    27 november 2026 » ; « De Investeringssubsidie duurzame energie en energiebesparing (ISDE) wijzigt vanaf 1 januari 2027. » ;
+    « Koopt u vóór of op 31 december 2026 een warmtepomp die u in 2027 laat installeren? Dan geldt een overgangsregeling. » ;
+    « Bijvoorbeeld een kopie van de opdracht of opdrachtbevestiging uit 2026, een (digitaal) getekende offerte of (digitale)
+    schriftelijke bevestiging van het installatiebedrijf. » ; « U ontvangt voor warmtepompen die zijn gekocht in 2026 niet de bonus
+    voor warmtepompen met een slimme aansturing of de hogere energielabelbonus. » ; même transition pour « Triple glas of vacuümglas
+    inclusief nieuwe kozijnen » ; NOUVEAU : « In 2027 gaat het subsidiebedrag voor spouwmuurisolatie omhoog naar € 6 per m2. In 2026
+    is dat € 5,25 per m2. Het hogere subsidiebedrag geldt voor spouwmuurisolatie die u laat aanbrengen op of na 1 januari 2027. »
+    (nestkastjes). Lien « Publicatie Staatscourant - 27 november 2026 ».
+  - https://www.officielebekendmakingen.nl/stcrt-2026-40906.html (Staatscourant 2026, 40906, publié le 27-11-2026 09:00, regeling
+    du 18-11-2026, nr. WJZ/106205062) : art. 4.5.3 lid 1 c « € 1.025 vermeerderd met € 120 voor elke kW » (geïnstalleerd op of na
+    1-1-2027) ; lid 1 g : « geïnstalleerd in 2027 … en waarvoor aangetoond kan worden dat deze is aangeschaft voor 1 januari 2027,
+    de in onderdeel b genoemde bedragen » ; lid 3 b « verhoogd met € 250 » ; lid 8 bonus 200 € (communicatieprotocol), « slechts
+    éénmaal » ; art. 4.5.4 lid 1 d « € 6 per vierkante meter … indien de maatregel is aangebracht op of na 1 januari 2027 » (seule
+    modification de montant d'isolation de l'article 4.5.4, relu sous-point par sous-point) ; glas 30 € (HR++) et 55 € (triple/vacuüm +
+    nieuw kozijn), transition si « de opdracht is verstrekt uiterlijk op 31 december 2026 » ; « Deze regeling treedt in werking met
+    ingang van 1 januari 2027. »
+- Maintenant : la règle est une règle (regeling publiée), écrite partout de la même façon : « Koopt u uiterlijk 31 december 2026 en
+  gebeurt het werk in 2027, dan krijgt u het bedrag van 2026. Een getekende offerte uit 2026 telt als bewijs. » (`koopVoor` dans
+  `_kit.ts`, `overgang(H)` dans `_gemeen.ts`). Les montants 2027 ne sont plus « voorlopig » : « vastgesteld in de Staatscourant van
+  27 november 2026 ». Spouwmuur 2027 = 6 €/m² (moteur `isdeIsolatie(…, { jaar: 2027 })`, accueil, page spouwmuur, isde-subsidie,
+  méthode, tableau). Montant 2027 d'une 2e pompe : non donné par RVO → « zie RVO » (au lieu de « niet gepubliceerd »).
+- Tests : `tests/site-2026-11-27-fond.test.ts` (aucun « voornemen/voorlopig/Tekent u de offerte » ; même phrase résultat et texte ;
+  source Staatscourant) ; `engine.test.ts` (spouw 2027 = 420 € pour 70 m², 840 € doublé ; dak 2027 = 2026).
+
+### Portage factory D5 à D9 (base banc-D 3072a6b, trame = _trame HEAD = banc-D 3da5044)
+- 18 fichiers en fusion trois voies, 0 conflit sauf `tests/trame-2026-11-27.test.ts` (assouplissement l. 84 du site) → version de la
+  trame prise telle quelle (D7 le remplace) ; 27d, 27e, 27f, 27g copiés. `scripts/__pycache__` retiré de git (`git rm --cached`,
+  `.gitignore` de la trame). `ContentPage.astro` : appel conditionnel de `exempleEnLigne` retiré (aucun résumé n'a de balise).
+- `ton` : dakkapel (« Geen vergunning nodig » favorable / « Vergunning nodig » defavorable, titre oui/non) ; label (« nog geldig »
+  favorable, « vraag een nieuw label aan » attention, « Nee, niet nu » sans ton). Pas de ton sur warmtepomp, kruip, dak (choix, pas
+  jugement). Aucune carte à verdict n'a de bouton d'exemple enfoncé hors repli (dakvlak, sit, glas = `choisir`).
+- Contrastes calculés (texte du ton sur son fond de pastille / sur blanc / sur navy-50) : favorable 6,49 / 7,13 / 6,81 ;
+  attention 6,37 / 7,09 / 6,78 ; defavorable 6,80 / 8,31 / 7,94.
+- Reproches tour 02 traités en allégeant : prix hors repli (hybride) ; aide A+++ « Ja: € 200 meer subsidie (€ 250 als u in 2027
+  koopt) », slim « € 200 meer, alleen als u in 2027 koopt », eerste « Nee: geen startbedrag, alleen € 225 per kW » ; « terug van RVO »
+  → « terug van de overheid » dans les lignes ; EP-online et Rd glosés ; accroche « als u hem pas in 2027 koopt ».
+- Contrôles : build 56 pages, tsc 0, vitest 246/246, check:statique 0. Commit d6f6702.
