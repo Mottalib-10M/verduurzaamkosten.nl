@@ -11,8 +11,8 @@ export const typeOpts = (l: L) => [T(l, 'Tussenwoning', 'Terraced house'), T(l, 
 export const jaarOpts = (l: L) => [{ value: '2026', label: T(l, 'In 2026', 'In 2026') }, { value: '2027', label: T(l, 'In 2027', 'In 2027') }];
 /** « 7,4 jaar » ; « niet terug » sans économie. */
 export const jaren = (x: number, l: L) => (Number.isFinite(x) ? `${num(x, l, 1)} ${T(l, 'jaar', 'years')}` : T(l, 'niet terugverdiend', 'never paid back'));
-/** Mention 2027 voorlopig, toujours avec la date de la page RVO. */
-export const voorlopig = (l: L) => T(l, `voorlopig, want het is nog een voornemen van RVO; pagina gecontroleerd op ${displayDate(P.sources.isde_2027.published, 'nl-NL')}`, `provisional, as it is still RVO’s plan; page checked on ${displayDate(P.sources.isde_2027.published, 'en-GB')}`);
+/** Bedragen 2027 : vastgesteld (regeling in de Staatscourant), met de datum van publicatie. */
+export const regeling27 = (l: L) => T(l, `vastgesteld in de Staatscourant van ${displayDate(P.sources.stcrt_isde_2027.published, 'nl-NL')}`, `set in the Government Gazette (Staatscourant) of ${displayDate(P.sources.stcrt_isde_2027.published, 'en-GB')}`);
 /** Voorbeeldprijs van Milieu Centraal, met datum van de pagina. */
 export const mcDatum = (k: keyof typeof P.sources, l: L) => displayDate((P.sources[k] as { published?: string }).published ?? P.retrieved_at, l === 'en' ? 'en-GB' : 'nl-NL');
 export const V = P.exemple.valeurs;
@@ -32,5 +32,5 @@ export const aanvragen = (l: L, bron: 'isde_wp' | 'isde_iso' | 'isde_woning' = '
   texte: T(l, `Na de uitvoering vraagt u de subsidie (ISDE) zelf aan bij RVO (Rijksdienst voor Ondernemend Nederland), binnen ${maanden} maanden, met de factuur en het betalingsbewijs.`, `After the work you apply for the ISDE grant yourself at RVO (the Netherlands Enterprise Agency), within ${maanden} months, with the invoice and proof of payment.`),
   lien: [T(l, 'Aanvragen bij RVO', 'Apply at RVO'), P.sources[bron].url] as [string, string],
 });
-/** Overgang 2026 → 2027 (RVO, voornemen) : une offre signée en 2026 garde le montant 2026 (pompe à chaleur ; triple ou vacuüm avec nouveaux châssis). */
-export const tekenVoor = (l: L) => T(l, `Tekent u de offerte uiterlijk ${uiterlijk(l)}, dan houdt u het bedrag van 2026, ook als het werk in 2027 gebeurt.`, `Sign the quote by ${uiterlijk(l)} and you keep the 2026 amount, even if the work is done in 2027.`);
+/** Overgang 2026 → 2027 (regeling Staatscourant 2026, 40906 ; RVO « wat wijzigt er vanaf 2027 ») : wat telt is de aankoop uiterlijk 31.12.2026 ; een getekende offerte is één van de bewijzen (pompe à chaleur ; triple ou vacuüm avec nouveaux châssis). */
+export const koopVoor = (l: L) => T(l, `Koopt u uiterlijk ${uiterlijk(l)} en gebeurt het werk in 2027, dan krijgt u het bedrag van 2026. Een getekende offerte uit 2026 telt als bewijs.`, `Buy by ${uiterlijk(l)} and have the work done in 2027, and you get the 2026 amount. A quote signed in 2026 counts as proof.`);

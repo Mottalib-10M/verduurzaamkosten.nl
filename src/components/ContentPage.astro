@@ -27,7 +27,7 @@ const H = helpers(lang);
 // Ordre d'affichage : outil ou résumé, corps, FAQ.
 // Exemple chiffré entre <!--ex--> et <!--/ex--> : étiqueté et caché à la 1re saisie dans l'outil de la page (trame D4, exempleEnLigne).
 const brutResume = x.resume(H);
-const resume = page.mini && brutResume.includes('<!--ex-->') ? exempleEnLigne(brutResume, page.mini, lang) : brutResume.replace(/<[^>]+>/g, ''); // Clamp rend du texte brut
+const resume = page.mini ? exempleEnLigne(brutResume, page.mini, lang) : brutResume; // D7 : sans marqueur, exempleEnLigne rend le résumé tel quel (aucun résumé n'a de balise)
 const parts = x.body(H).split(/<!--mini:([A-Za-z0-9_]+)-->/);
 const faqs = x.faqs(H).map((f) => ({ ...f, q: f.q.replace(/<[^>]+>/g, ''), a: f.a.replace(/<[^>]+>/g, '') })); // FAQ rendue en texte brut
 const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, lang }), webPageSchema({ name: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: x.nav, path }])];

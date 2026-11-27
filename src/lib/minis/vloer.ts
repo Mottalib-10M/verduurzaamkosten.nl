@@ -23,7 +23,7 @@ export default (l: L): MiniSpec => ({
       head: [T(l, 'U betaalt netto, na ISDE', 'You pay net, after the ISDE grant'), eur(n, l)],
       rows: [
         [T(l, 'U betaalt de aannemer', 'You pay the contractor'), eur(v.prijs, l)],
-        [T(l, 'Daarna terug van RVO (ISDE)', 'Then back from RVO (ISDE)'), eur(x.bedrag, l)],
+        [T(l, 'Daarna terug van de overheid (ISDE)', 'Then back from the government (ISDE)'), eur(x.bedrag, l)],
         [T(l, 'Terugverdientijd', 'Payback'), jaren(terugverdientijd(n, m.m3 * V.gasprijs), l)],
       ],
       details: [

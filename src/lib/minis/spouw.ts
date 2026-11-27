@@ -1,6 +1,6 @@
 /** Spouwmuurisolatie : ISDE voor uw m², netto prijs en terugverdientijd. */
 import { isdeIsolatie, mc, netto, terugverdientijd, typeVan, P } from '../engine';
-import { T, eur, num, V, jaren, typeOpts, jaNee, mcDatum, maanden, aanvragen, type L } from './_kit';
+import { T, eur, num, V, jaren, typeOpts, jaNee, mcDatum, maanden, aanvragen, regeling27, type L } from './_kit';
 import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Wat kost uw spouwmuur netto?', 'What does your cavity wall cost net?'),
@@ -23,7 +23,7 @@ export default (l: L): MiniSpec => ({
       head: [T(l, 'U betaalt netto, na ISDE', 'You pay net, after the ISDE grant'), eur(n, l)],
       rows: [
         [T(l, 'U betaalt de aannemer', 'You pay the contractor'), eur(v.prijs, l)],
-        [T(l, 'Daarna terug van RVO (ISDE)', 'Then back from RVO (ISDE)'), eur(x.bedrag, l)],
+        [T(l, 'Daarna terug van de overheid (ISDE)', 'Then back from the government (ISDE)'), eur(x.bedrag, l)],
         [T(l, 'Terugverdientijd', 'Payback'), jaren(terugverdientijd(n, m.m3 * V.gasprijs), l)],
       ],
       details: [
@@ -31,7 +31,7 @@ export default (l: L): MiniSpec => ({
         ...(v.tweede === 1 ? [] : [[T(l, `ISDE met nog een maatregel binnen ${maanden} maanden`, `ISDE with another measure within ${maanden} months`), eur(dubbel, l)] as [string, string]]),
       ],
       alert: x.teKlein ? T(l, `Minder dan ${num(P.isde.isolatie.spouw.min, l)} m²: geen ISDE.`, `Under ${num(P.isde.isolatie.spouw.min, l)} m²: no ISDE.`) : x.afgetopt ? T(l, `ISDE tot ${num(P.isde.isolatie.spouw.max, l)} m².`, `ISDE up to ${num(P.isde.isolatie.spouw.max, l)} m².`) : undefined,
-      note: T(l, `Eis: isolatiewaarde (Rd) minstens ${num(P.isde.isolatie.spouw.rd, l, 1)}. UF-schuim krijgt geen ISDE meer.`, `Requirement: insulation value (Rd) of at least ${num(P.isde.isolatie.spouw.rd, l, 1)}. UF foam no longer qualifies.`),
+      note: T(l, `Gebeurt het werk in 2027, dan is de ISDE hoger: ${eur(P.isde.isolatie.spouw.per_m2_2027, l)} per m² (${regeling27(l)}). Eis: isolatiewaarde (Rd) minstens ${num(P.isde.isolatie.spouw.rd, l, 1)}. UF-schuim krijgt geen ISDE meer.`, `If the work is done in 2027, the grant is higher: ${eur(P.isde.isolatie.spouw.per_m2_2027, l)} per m² (${regeling27(l)}). Requirement: insulation value (Rd) of at least ${num(P.isde.isolatie.spouw.rd, l, 1)}. UF foam no longer qualifies.`),
     };
   },
 });

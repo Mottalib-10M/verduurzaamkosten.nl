@@ -6,7 +6,7 @@ const wp = (o: Partial<Parameters<typeof isdeWarmtepomp>[0]>) => isdeWarmtepomp(
 describe('ISDE warmtepomp', () => {
   it('RVO 2026 : 4 kW A+++ eerste pomp = 2 125 €', () => expect(wp({}).bedrag).toBe(2125));
   it('RVO 2026 : tweede pomp 4 kW = 900 €', () => expect(wp({ eerste: false }).bedrag).toBe(900));
-  it('RVO 2027 (voorlopig) : 4 kW A+++ slim = 1 955 €', () => expect(wp({ installatie: 2027, gekocht2026: false, slim: true }).bedrag).toBe(1955));
+  it('RVO 2027 (regeling) : 4 kW A+++ slim = 1 955 €', () => expect(wp({ installatie: 2027, gekocht2026: false, slim: true }).bedrag).toBe(1955));
   it('overgang : gekocht 2026, geplaatst 2027 = bedrag 2026, geen slimme bonus', () => { const x = wp({ installatie: 2027, gekocht2026: true, slim: true }); expect(x.bedrag).toBe(2125); expect(x.regime).toBe(2026); });
   it('Meldcodelijst : hybride 4 kW zonder A+++ = 1 925 € in 2026', () => expect(wp({ aplus: false }).bedrag).toBe(P.isde.meldcode_hybride.j2026));
   it('Milieu Centraal : lucht-water 8 kW A+++ = 3 025 €', () => expect(wp({ kw: 8 }).bedrag).toBe(P.mc.volledig.lucht_subsidie));
@@ -18,9 +18,12 @@ describe('ISDE isolatie en glas', () => {
   it('RVO : 36 m² biobased dak met warmtepomp = 1 350 €', () => expect(isdeIsolatie('dak', 36, { dubbel: true, biobased: true }).bedrag).toBe(1350));
   it('spouw 70 m² enkel = 367,50 €', () => expect(isdeIsolatie('spouw', 70).bedrag).toBeCloseTo(367.5));
   it('onder het minimum : niets', () => expect(isdeIsolatie('spouw', 9).bedrag).toBe(0));
+  // Staatscourant 2026, 40906 (27.11.2026), art. 4.5.4 lid 1 d : spouw € 6/m² bij uitvoering op of na 1.1.2027 ; andere isolatie ongewijzigd.
+  it('spouw 2027 = 6 €/m², verdubbeld 12 €/m²', () => { expect(isdeIsolatie('spouw', 70, { jaar: 2027 }).bedrag).toBe(420); expect(isdeIsolatie('spouw', 70, { jaar: 2027, dubbel: true }).bedrag).toBe(840); });
+  it('dak 2027 = bedrag 2026', () => expect(isdeIsolatie('dak', 50, { jaar: 2027 }).bedrag).toBe(isdeIsolatie('dak', 50).bedrag));
   it('boven het maximum : afgetopt', () => { const x = isdeIsolatie('vloer', 200); expect(x.m2).toBe(130); expect(x.afgetopt).toBe(true); });
   it('Milieu Centraal voorzetwand 35 m² gevel ≈ 700 €', () => expect(Math.round(isdeIsolatie('gevel', 35).bedrag / 100) * 100).toBe(P.mc.voorzetwand_hoek[1]));
-  it('glas 2027 voorlopig : triple nieuw 55 €/m², tenzij gekocht 2026', () => { expect(isdeGlas('triple_nieuw', 10, 2027, false).bedrag).toBe(550); expect(isdeGlas('triple_nieuw', 10, 2027, true).bedrag).toBe(1110); });
+  it('glas 2027 : triple nieuw 55 €/m², tenzij gekocht 2026', () => { expect(isdeGlas('triple_nieuw', 10, 2027, false).bedrag).toBe(550); expect(isdeGlas('triple_nieuw', 10, 2027, true).bedrag).toBe(1110); });
   it('glas HR++ 2026 vs 2027', () => { expect(isdeGlas('hrpp', 22, 2026, true).bedrag).toBe(550); expect(isdeGlas('hrpp', 22, 2027, false).bedrag).toBe(660); });
   it('Milieu Centraal glas hoekwoning 22 m² : subsidie 550 €', () => expect(isdeGlas('hrpp', P.mc.glas_m2_hoek, 2026, true).bedrag).toBe(P.mc.glas.hoek[1]));
 });

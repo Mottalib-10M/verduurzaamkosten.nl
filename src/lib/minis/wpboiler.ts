@@ -23,7 +23,7 @@ export default (l: L): MiniSpec => ({
       head: [T(l, 'Verschil per jaar', 'Difference per year'), eur(w.verschil, l)],
       rows: [
         [T(l, 'U betaalt de installateur', 'You pay the installer'), eur(v.prijs, l)],
-        [T(l, 'Daarna terug van RVO (ISDE)', 'Then back from RVO (ISDE)'), eur(v.isde, l)],
+        [T(l, 'Daarna terug van de overheid (ISDE)', 'Then back from the government (ISDE)'), eur(v.isde, l)],
         [T(l, 'Terugverdientijd', 'Payback'), jaren(terugverdientijd(n, w.verschil), l)],
       ],
       details: [

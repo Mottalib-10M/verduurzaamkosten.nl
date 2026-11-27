@@ -1,6 +1,6 @@
-/** Accueil : netto prijs van één maatregel na ISDE, installatie in 2026 of in 2027 (voorlopig). */
+/** Accueil : netto prijs van één maatregel na ISDE, installatie in 2026 of in 2027 (regeling Staatscourant 27.11.2026). */
 import { isdeWarmtepomp, isdeIsolatie, isdeGlas, netto, P, type Maatregel } from '../engine';
-import { T, eur, voorlopig, mcDatum, V, jaNee, maanden, aanvragen, tekenVoor, type L } from './_kit';
+import { T, eur, regeling27, mcDatum, V, jaNee, maanden, aanvragen, koopVoor, type L } from './_kit';
 import type { MiniSpec } from '../mini-types';
 const KEUZE = ['wp', 'spouw', 'gevel', 'dak', 'zolder', 'vloer', 'bodem', 'hrpp', 'triple_nieuw'] as const;
 export default (l: L): MiniSpec => ({
@@ -21,20 +21,20 @@ export default (l: L): MiniSpec => ({
     const k = KEUZE[v.wat] ?? 'wp';
     const bedrag = (jaar: 2026 | 2027) => k === 'wp' ? isdeWarmtepomp({ kw: v.kw, aplus: false, slim: false, eerste: true, installatie: jaar, gekocht2026: false }).bedrag
       : k === 'hrpp' || k === 'triple_nieuw' ? isdeGlas(k, v.m2, jaar, false).bedrag
-      : isdeIsolatie(k as Maatregel, v.m2, { dubbel: v.tweede === 1 }).bedrag;
+      : isdeIsolatie(k as Maatregel, v.m2, { dubbel: v.tweede === 1, jaar }).bedrag;
     const a = bedrag(2026), b = bedrag(2027);
     const iso = k !== 'wp' && k !== 'hrpp' && k !== 'triple_nieuw';
-    // Overgang alleen voor de warmtepomp en triple of vacuüm in nieuwe kozijnen (RVO, voornemen 2027).
+    // Overgang alleen voor de warmtepomp en triple of vacuüm in nieuwe kozijnen (regeling 2027). Isolatie : het jaar van uitvoering telt.
     const overgang = (k === 'wp' || k === 'triple_nieuw') && b < a;
     return {
       head: [T(l, 'U betaalt netto, na ISDE', 'You pay net, after the ISDE grant'), eur(netto(v.prijs, a), l)],
       rows: [
         [T(l, 'U betaalt het bedrijf', 'You pay the company'), eur(v.prijs, l)],
-        [T(l, 'Daarna terug van RVO (ISDE 2026)', 'Then back from RVO (ISDE 2026)'), eur(a, l)],
-        [T(l, 'Netto als u pas in 2027 koopt', 'Net if you only buy in 2027'), iso ? T(l, 'nog niet bekend', 'not known yet') : `${eur(netto(v.prijs, b), l)} (${T(l, 'voorlopig', 'provisional')})`],
+        [T(l, 'Daarna terug van de overheid (ISDE 2026)', 'Then back from the government (ISDE 2026)'), eur(a, l)],
+        [iso ? T(l, 'Netto als het werk in 2027 gebeurt', 'Net if the work is done in 2027') : T(l, 'Netto als u pas in 2027 koopt', 'Net if you only buy in 2027'), eur(netto(v.prijs, b), l)],
       ],
-      alert: iso && a === 0 ? T(l, 'Onder het minimum aantal m²: geen ISDE.', 'Below the minimum area: no ISDE.') : overgang ? `${tekenVoor(l)} ${T(l, `Later kopen: ${eur(a - b, l)} minder subsidie.`, `Buying later: ${eur(a - b, l)} less grant.`)}` : undefined,
-      note: iso ? T(l, 'RVO noemt voor isolatie geen wijziging in 2027, maar de regeling 2027 is nog niet definitief.', 'RVO lists no change for insulation in 2027, but the 2027 rules are not final yet.') : T(l, `2027 is ${voorlopig(l)}.`, `2027 is ${voorlopig(l)}.`),
+      alert: iso && a === 0 ? T(l, 'Onder het minimum aantal m²: geen ISDE.', 'Below the minimum area: no ISDE.') : overgang ? `${koopVoor(l)} ${T(l, `Later kopen: ${eur(a - b, l)} minder subsidie.`, `Buying later: ${eur(a - b, l)} less grant.`)}` : undefined,
+      note: k === 'spouw' ? T(l, `Spouwmuur in 2027: ${eur(P.isde.isolatie.spouw.per_m2_2027, l, 2)} per m² in plaats van ${eur(P.isde.isolatie.spouw.per_m2, l, 2)}, ${regeling27(l)}.`, `Cavity wall in 2027: ${eur(P.isde.isolatie.spouw.per_m2_2027, l, 2)} per m² instead of ${eur(P.isde.isolatie.spouw.per_m2, l, 2)}, ${regeling27(l)}.`) : iso ? T(l, `Voor deze isolatie blijft het bedrag in 2027 gelijk (regeling ${regeling27(l)}).`, `For this insulation the amount stays the same in 2027 (rules ${regeling27(l)}).`) : T(l, `De bedragen voor 2027 zijn ${regeling27(l)}.`, `The 2027 amounts are ${regeling27(l)}.`),
       sources: T(l, 'RVO, ISDE woningeigenaren en “wat wijzigt er in 2026 / 2027”.', 'RVO, ISDE for home owners and “what changes in 2026 / 2027”.'),
     };
   },

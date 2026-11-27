@@ -29,6 +29,7 @@ export default (l: L): MiniSpec => ({
     return {
       verdict: true,
       reponse: x.vrij ? T(l, 'Geen vergunning nodig', 'No permit needed') : T(l, 'Vergunning nodig', 'Permit needed'),
+      ton: x.vrij ? 'favorable' : 'defavorable', // titel « Mag uw dakkapel zonder vergunning? » : Ja / Nee
       head: [T(l, 'Wat blokkeert', 'What blocks it'), x.blokkades.map((b) => REDEN[b][l === 'en' ? 1 : 0]).join(', ') || T(l, 'niets', 'nothing')],
       ensuite: x.vrij
         ? { texte: T(l, 'U hoeft geen vergunning aan te vragen. Tel nu de kosten op.', 'You do not need to apply for a permit. Now add up the cost.'), lien: [T(l, 'Kosten van uw dakkapel', 'Cost of your dormer'), pad('dakkapel-kosten', l)] }

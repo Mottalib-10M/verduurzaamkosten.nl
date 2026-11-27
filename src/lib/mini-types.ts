@@ -34,7 +34,17 @@ export interface MiniInput { id: string; label: string; def: number; unit?: stri
   liste?: boolean }
 /** 2026-11-27 — ligne « Étape suivante » sous le résultat : ce que le lecteur fait maintenant, lien facultatif. */
 export interface Ensuite { texte: string; lien?: [string, string] }
-export interface MiniOut { head: [string, string]; rows: Array<[string, string]>; note?: string;
+/** 2026-11-27 (AVANT-APRES-3 §2) — ton de la réponse : vert (favorable), ambre (à vérifier, à faire), rouge (non, expiré,
+ *  hors délai). Doublé d'une pastille (« Oui », « Attention », « Non ») : jamais la couleur seule. */
+export type Ton = 'favorable' | 'attention' | 'defavorable';
+export interface MiniOut { head: [string, string];
+  /** 2026-11-27 (D5, testeurs d'eigenanteilrechner.de : « je lis d'abord des codes ») — l'argent payé ou reçu, dans cet
+   *  ordre : sous le gros chiffre (ce que la personne paie ou reçoit), l'autre partie de la somme (caisse, État,
+   *  employeur), mise en valeur, puis le total ; 3 lignes au plus. Le barème et le calcul (codes, tarifs de référence,
+   *  taux en %) vont dans `details`. Un avantage conditionnel se dit en argent payé (« Avec le carnet de bonus : vous
+   *  payez 428 € »), pas en pourcentage. Vérifié par tests/trame-2026-11-27d.test.ts ; outil qui ne rend pas d'argent :
+   *  `lignesLibres` dans la spec. */
+  rows: Array<[string, string]>; note?: string;
   /** Ligne d'alerte en gras juste sous le gros chiffre : ce que le chiffre laisse de côté, ou ce qui le rend
    *  inapplicable pour cette réponse (financecertcost.com, 2026-11-09 : « la préparation, la plus grosse ligne, est cachée »). */
   alert?: string;
@@ -53,6 +63,8 @@ export interface MiniOut { head: [string, string]; rows: Array<[string, string]>
    *  « Oui, éligible ») : affichée EN GROS ; `head` (le seuil, le montant) passe en ligne secondaire dessous. Un outil qui
    *  a un verdict le met ici, jamais dans une ligne grise ou une alerte qui contredirait le gros chiffre. */
   reponse?: string;
+  /** 2026-11-27 (AVANT-APRES-3 §2) — ton de `reponse` ; absent : neutre (couleur du texte, sans pastille), jamais vert. */
+  ton?: Ton;
   /** Étape suivante propre à cette réponse ; remplace `ensuite` de la spec. */
   ensuite?: Ensuite }
 export interface MiniSpec {
@@ -72,4 +84,7 @@ export interface MiniSpec {
    *  propre à cette issue. Quand la même étape vaut vraiment pour toutes les réponses, dire pourquoi ici (le test
    *  tests/trame-2026-11-27.test.ts le demande). */
   memeEnsuite?: string;
+  /** 2026-11-27 (D5) — l'outil ne rend pas d'argent (date, délai, verdict) : ses `rows` ne suivent pas la règle « argent
+   *  d'abord » (voir `MiniOut.rows`). Dire pourquoi ici (« dates de paiement, aucun montant »). */
+  lignesLibres?: string;
 }

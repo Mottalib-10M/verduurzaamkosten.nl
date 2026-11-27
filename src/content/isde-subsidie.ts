@@ -1,5 +1,5 @@
 import { defineGuide, type Helpers } from '../lib/guide-types';
-import { tabelIso, vl, opening27, uiterlijk } from './_gemeen';
+import { tabelIso, vl, opening27, uiterlijk, overgang } from './_gemeen';
 
 const V = (H: Helpers) => H.P.exemple.valeurs;
 const combi = (H: Helpers) => {
@@ -16,7 +16,7 @@ export default defineGuide({
   miniHref: 'home',
   tool: 'mini',
   related: ['warmtepomp-kosten', 'spouwmuurisolatie', 'vloerisolatie', 'kozijnen-vervangen'],
-  sources: ['isde_iso', 'isde_wp', 'isde_2026', 'isde_2027', 'isde_woning'],
+  sources: ['isde_iso', 'isde_wp', 'isde_2026', 'isde_2027', 'stcrt_isde_2027', 'isde_woning'],
   nl: {
     slug: 'isde-subsidie',
     nav: 'ISDE-subsidie',
@@ -34,7 +34,7 @@ ${tabelIso(H)}
 <h2>Ventilatie en glas</h2>
 <p>Voor ventilatie krijgt u eenmalig ${H.eur(H.P.isde.ventilatie)}, alleen samen met isolatie; ventilatie alleen verdubbelt niets. Glas heeft eigen bedragen per m², tussen ${H.num(H.P.isde.glas.min)} en ${H.num(H.P.isde.glas.max)} m². RVO noemt voor glas een tweede aanvraag binnen ${H.num(H.P.isde.aanvraag_maanden)} maanden, maar geen verdubbeling; daarom rekent ${H.a('kozijnen-vervangen', 'de glaspagina')} zonder.</p>
 <h2>2027</h2>
-<p>Voor 2027 kondigt RVO lagere bedragen aan voor lucht-water-warmtepompen en voor triple glas in nieuwe kozijnen, en een hoger bedrag voor HR++-glas. Wie uiterlijk ${uiterlijk(H)} koopt en in 2027 laat plaatsen, houdt volgens het voornemen het bedrag van 2026. Voor isolatie noemt de pagina over 2027 geen wijziging (${H.src('isde_2027')}).</p>`,
+<p>Voor 2027 zijn de bedragen lager voor lucht-water-warmtepompen en voor triple glas in nieuwe kozijnen, en hoger voor HR++-glas en voor spouwmuurisolatie (${H.eur(H.P.isde.isolatie.spouw.per_m2_2027, 2)} per m² voor werk vanaf 1 januari 2027). De andere isolatiebedragen blijven gelijk. Voor de warmtepomp en voor triple glas in nieuwe kozijnen: ${overgang(H)} Die bedragen zijn ${vl(H)} (${H.src('isde_2027')}; ${H.src('stcrt_isde_2027')}).</p>`,
     faqs: (H) => [
       { q: 'Moet ik de twee maatregelen tegelijk aanvragen?', a: `Nee. U vraagt elke maatregel apart aan, binnen ${H.num(H.P.isde.aanvraag_maanden)} maanden na de uitvoering ervan. Bij de tweede aanvraag krijgt u het verdubbelde bedrag als die maatregel binnen ${H.num(H.P.isde.aanvraag_maanden)} maanden na de eerste is uitgevoerd. Bewaar dus de facturen met de datum van uitvoering van beide maatregelen.` },
       { q: 'Telt een warmtepomp als tweede maatregel?', a: `Ja, voor de isolatie. Combineert u isolatie binnen ${H.num(H.P.isde.aanvraag_maanden)} maanden met een warmtepomp, een zonneboiler of een aansluiting op een warmtenet, dan verdubbelt het basisbedrag van die isolatie. Het bedrag van de warmtepomp zelf verandert daardoor niet; dat hangt alleen af van type, vermogen en label.` },
@@ -60,7 +60,7 @@ ${tabelIso(H)}
 <h2>Ventilation and glazing</h2>
 <p>Ventilation gets a one-off ${H.eur(H.P.isde.ventilatie)}, only together with insulation; ventilation alone doubles nothing. Glazing has its own amounts per m², between ${H.num(H.P.isde.glas.min)} and ${H.num(H.P.isde.glas.max)} m². RVO mentions a second glazing application within ${H.num(H.P.isde.aanvraag_maanden)} months but no doubling, so ${H.a('kozijnen-vervangen', 'the glazing page')} calculates without it.</p>
 <h2>2027</h2>
-<p>For 2027 RVO announces lower amounts for air-to-water heat pumps and for triple glazing in new frames, and a higher amount for HR++ glazing. If you buy by ${uiterlijk(H)} and have it fitted in 2027, the plan lets you keep the 2026 amount. For insulation the 2027 page lists no change (${H.src('isde_2027')}).</p>`,
+<p>For 2027 the amounts are lower for air-to-water heat pumps and for triple glazing in new frames, and higher for HR++ glazing and for cavity wall insulation (${H.eur(H.P.isde.isolatie.spouw.per_m2_2027, 2)} per m² for work from 1 January 2027). The other insulation amounts stay the same. For the heat pump and for triple glazing in new frames: ${overgang(H)} Those amounts are ${vl(H)} (${H.src('isde_2027')}; ${H.src('stcrt_isde_2027')}).</p>`,
     faqs: (H) => [
       { q: 'Do I have to apply for both measures at once?', a: `No. You apply for each measure separately, within ${H.num(H.P.isde.aanvraag_maanden)} months of the work. On the second application you get the doubled amount if that measure was done within ${H.num(H.P.isde.aanvraag_maanden)} months of the first. So keep the invoices showing the date each job was done.` },
       { q: 'Does a heat pump count as the second measure?', a: `Yes, for the insulation. Combine insulation within ${H.num(H.P.isde.aanvraag_maanden)} months with a heat pump, a solar water heater or a district heating connection, and the base amount for that insulation doubles. The heat pump’s own amount does not change; it depends only on type, output and label.` },

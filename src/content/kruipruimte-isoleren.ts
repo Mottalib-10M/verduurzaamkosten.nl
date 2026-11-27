@@ -6,8 +6,8 @@ const vergelijk = (H: Helpers) => {
   const d = H.lang === 'nl'; const v = H.P.mc.vloer.hoek, b = H.P.mc.bodem_hoek;
   return H.table(
     d ? ['Hoekwoning, ' + H.num(H.P.mc.vloer_hoek_m2) + ' m²', 'Kosten', 'Subsidie', 'Gas minder', 'Per jaar'] : ['End-of-terrace, ' + H.num(H.P.mc.vloer_hoek_m2) + ' m²', 'Cost', 'Grant', 'Less gas', 'Per year'],
-    [[d ? 'Vloerisolatie (Rd 3,5)' : 'Floor insulation (Rd 3.5)', H.eur(v[0]), H.eur(v[1]), `${H.num(v[2])} m³`, H.eur(v[3])],
-     [d ? 'Bodemisolatie (Rd 3,5)' : 'Ground insulation (Rd 3.5)', H.eur(b[0]), H.eur(b[1]), `${H.num(b[2])} m³`, H.eur(b[3])]],
+    [[d ? 'Vloerisolatie (isolatiewaarde Rd 3,5)' : 'Floor insulation (insulation value Rd 3.5)', H.eur(v[0]), H.eur(v[1]), `${H.num(v[2])} m³`, H.eur(v[3])],
+     [d ? 'Bodemisolatie (isolatiewaarde Rd 3,5)' : 'Ground insulation (insulation value Rd 3.5)', H.eur(b[0]), H.eur(b[1]), `${H.num(b[2])} m³`, H.eur(b[3])]],
     `Milieu Centraal, ${mcd(H, 'mc_bodem')}`,
     ['l', 'r', 'r', 'r', 'r'],
   );

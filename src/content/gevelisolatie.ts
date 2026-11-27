@@ -26,7 +26,7 @@ export default defineGuide({
 ${tabelMC(H, 'gevel')}
 <p>Bron: ${H.src('mc_gevel', 'Milieu Centraal, buitenmuur isoleren aan de buitenkant')} (${mcd(H, 'mc_gevel')}). Milieu Centraal rekent met isolatieplaten die worden afgewerkt met stuc of steenstrips. De gemiddelde geveloppervlakte loopt van ${H.num(H.P.mc.gevel_m2.tussen)} m² bij een tussenwoning tot ${H.num(H.P.mc.gevel_m2.vrij)} m² bij een vrijstaand huis.</p>
 <h2>Voorzetwand aan de binnenkant</h2>
-<p>Voor een hoekwoning noemt ${H.src('mc_voorzetwand', 'Milieu Centraal')} ${H.eur(vz(H)[0])} uitbesteed voor Rd ${H.num(H.P.isde.isolatie.gevel.rd, 1)}, met ${H.eur(vz(H)[1])} subsidie, en een besparing van ${H.eur(vz(H)[3])} per jaar (${mcd(H, 'mc_voorzetwand')}). Een dunnere wand met Rd 2 krijgt geen subsidie, omdat hij onder de eis van de ISDE blijft. De muur komt een stuk naar binnen: dat kost woonruimte en vraagt aandacht voor vocht achter de wand.</p>
+<p>Voor een hoekwoning noemt ${H.src('mc_voorzetwand', 'Milieu Centraal')} ${H.eur(vz(H)[0])} uitbesteed voor isolatiewaarde Rd ${H.num(H.P.isde.isolatie.gevel.rd, 1)}, met ${H.eur(vz(H)[1])} subsidie, en een besparing van ${H.eur(vz(H)[3])} per jaar (${mcd(H, 'mc_voorzetwand')}). Een dunnere wand met Rd 2 krijgt geen subsidie, omdat hij onder de eis van de ISDE blijft. De muur komt een stuk naar binnen: dat kost woonruimte en vraagt aandacht voor vocht achter de wand.</p>
 <h2>Hoe de rekenhulp de besparing schat</h2>
 <p>Milieu Centraal geeft de besparing voor een gemiddelde hoekwoning. Wij delen die door de oppervlakte van dat voorbeeld en vermenigvuldigen met uw m². Dat is een benadering: oriëntatie, ramen en hoe u stookt maken verschil.</p>`,
     faqs: (H) => [
@@ -49,7 +49,7 @@ ${tabelMC(H, 'gevel')}
 ${tabelMC(H, 'gevel')}
 <p>Source: ${H.src('mc_gevel', 'Milieu Centraal, external wall insulation')} (${mcd(H, 'mc_gevel')}). Milieu Centraal assumes insulation boards finished with render or brick slips. Average facade area runs from ${H.num(H.P.mc.gevel_m2.tussen)} m² for a terraced house to ${H.num(H.P.mc.gevel_m2.vrij)} m² for a detached one.</p>
 <h2>Inside lining</h2>
-<p>For an end-of-terrace house ${H.src('mc_voorzetwand', 'Milieu Centraal')} gives ${H.eur(vz(H)[0])} done by a company for Rd ${H.num(H.P.isde.isolatie.gevel.rd, 1)}, with ${H.eur(vz(H)[1])} in grant, and a saving of ${H.eur(vz(H)[3])} a year (${mcd(H, 'mc_voorzetwand')}). A thinner Rd 2 lining gets no grant because it falls short of the ISDE requirement. The wall moves into the room: that costs floor space and needs care with moisture behind it.</p>
+<p>For an end-of-terrace house ${H.src('mc_voorzetwand', 'Milieu Centraal')} gives ${H.eur(vz(H)[0])} done by a company for insulation value Rd ${H.num(H.P.isde.isolatie.gevel.rd, 1)}, with ${H.eur(vz(H)[1])} in grant, and a saving of ${H.eur(vz(H)[3])} a year (${mcd(H, 'mc_voorzetwand')}). A thinner Rd 2 lining gets no grant because it falls short of the ISDE requirement. The wall moves into the room: that costs floor space and needs care with moisture behind it.</p>
 <h2>How the calculator estimates the saving</h2>
 <p>Milieu Centraal gives the saving for an average end-of-terrace house. We divide it by that example’s area and multiply by your m². It is an approximation: orientation, windows and how you heat all make a difference.</p>`,
     faqs: (H) => [

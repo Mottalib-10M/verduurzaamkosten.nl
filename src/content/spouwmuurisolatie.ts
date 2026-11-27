@@ -1,5 +1,5 @@
 import { defineGuide, type Helpers } from '../lib/guide-types';
-import { tabelMC, mcd } from './_gemeen';
+import { tabelMC, mcd, vl } from './_gemeen';
 
 const I = (H: Helpers) => H.P.isde.isolatie.spouw;
 const vb = (H: Helpers, dubbel = false) => H.M.isdeIsolatie('spouw', H.P.exemple.valeurs.spouw_m2, { dubbel });
@@ -12,7 +12,7 @@ export default defineGuide({
   miniHref: 'isde-subsidie',
   tool: 'mini',
   related: ['isolatie', 'gevelisolatie', 'isde-subsidie', 'warmtepomp'],
-  sources: ['mc_spouw', 'isde_iso', 'btw_isolatie'],
+  sources: ['mc_spouw', 'isde_iso', 'btw_isolatie', 'isde_2027', 'stcrt_isde_2027'],
   nl: {
     slug: 'spouwmuurisolatie',
     nav: 'Spouwmuurisolatie',
@@ -27,6 +27,8 @@ ${tabelMC(H, 'spouw')}
 <p>Bron: ${H.src('mc_spouw', 'Milieu Centraal, spouwmuurisolatie')} (${mcd(H, 'mc_spouw')}). Let op: in de tekst van die pagina staat voor een hoekwoning “zo’n ${H.eur(H.P.mc.spouw_tekst_hoek)} per jaar”, in de tabel ${H.eur(H.M.mc('spouw', 'hoek').eur)}. Wij gebruiken de tabel.</p>
 <h2>De btw op uw factuur</h2>
 <p>Volgens de ${H.src('btw_isolatie', 'Belastingdienst')} geldt het lage tarief voor “de arbeidskosten voor het aanbrengen van het isolatiemateriaal aan vloeren, muren en daken” van woningen ouder dan ${H.num(H.P.btw.woning_min_jaren)} jaar. Het materiaal zelf valt onder ${H.pct(H.P.btw.algemeen, 0)}, net als voorbereidend werk. Een factuur met één btw-bedrag over het geheel verdient een vraag aan de aannemer.</p>
+<h2>Spouwmuurisolatie in 2027</h2>
+<p>Voor werk vanaf 1 januari 2027 wordt de ISDE ${H.eur(H.P.isde.isolatie.spouw.per_m2_2027, 2)} per m² in plaats van ${H.eur(I(H).per_m2, 2)}; dat bedrag is ${vl(H)}. Het verschil betaalt een deel van de nestkastjes: volgens ${H.src('isde_2027', 'RVO')} zitten beschermde dieren zoals vleermuizen vaak in spouwmuren, en moet u daarom nestkastjes laten plaatsen. Hier telt de datum van het werk, niet die van de offerte.</p>
 <h2>Is uw spouw geschikt?</h2>
 <p>De spouw moet leeg genoeg en droog zijn, en de buitenmuur in goede staat. Meestal boort een bedrijf gaatjes in de voegen en blaast het materiaal in. Is er geen spouw, of is hij te smal, dan kijkt u naar ${H.a('gevelisolatie', 'isolatie aan de buiten- of binnenkant')}.</p>`,
     faqs: (H) => [
@@ -50,6 +52,8 @@ ${tabelMC(H, 'spouw')}
 <p>Source: ${H.src('mc_spouw', 'Milieu Centraal, cavity wall insulation')} (${mcd(H, 'mc_spouw')}). Note: the text of that page gives “about ${H.eur(H.P.mc.spouw_tekst_hoek)} a year” for an end-of-terrace house, the table ${H.eur(H.M.mc('spouw', 'hoek').eur)}. We use the table.</p>
 <h2>The VAT on your invoice</h2>
 <p>According to the ${H.src('btw_isolatie', 'Dutch Tax Administration')}, the reduced rate covers the labour for fitting insulation material to floors, walls and roofs of homes more than ${H.num(H.P.btw.woning_min_jaren)} years old. The material itself is taxed at ${H.pct(H.P.btw.algemeen, 0)}, as is preparatory work. An invoice with a single VAT amount over everything deserves a question to the contractor.</p>
+<h2>Cavity wall insulation in 2027</h2>
+<p>For work done from 1 January 2027 the ISDE grant becomes ${H.eur(H.P.isde.isolatie.spouw.per_m2_2027, 2)} per m² instead of ${H.eur(I(H).per_m2, 2)}; that amount is ${vl(H)}. The difference pays part of the nest boxes: according to ${H.src('isde_2027', 'RVO')}, protected animals such as bats often live in cavity walls, so you must have nest boxes fitted. Here the date of the work counts, not the date of the quote.</p>
 <h2>Is your cavity suitable?</h2>
 <p>The cavity must be empty enough and dry, and the outer wall in good condition. Usually a company drills small holes in the mortar joints and blows the material in. If there is no cavity, or it is too narrow, look at ${H.a('gevelisolatie', 'insulating the outside or the inside')}.</p>`,
     faqs: (H) => [

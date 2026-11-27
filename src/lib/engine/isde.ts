@@ -1,4 +1,4 @@
-/** ISDE (RVO) voor woningeigenaren : warmtepomp, isolatie, glas. 2027 = voornemen van RVO (voorlopig). */
+/** ISDE (RVO) voor woningeigenaren : warmtepomp, isolatie, glas. 2027 = regeling Staatscourant 2026, 40906 (27.11.2026). */
 import { P, type Jaar } from './params';
 
 export type Maatregel = 'spouw' | 'gevel' | 'dak' | 'zolder' | 'vloer' | 'bodem';
@@ -8,7 +8,7 @@ export interface WpInvoer {
   kw: number;
   /** A+++ energielabel. */
   aplus: boolean;
-  /** Communiceert via EEBus, S2 of Matter (bonus alleen vanaf 2027, voorlopig). */
+  /** Communiceert via EEBus, S2 of Matter (bonus alleen vanaf 2027). */
   slim: boolean;
   /** Eerste warmtepomp van de aanvrager (anders: alleen per kW, zonder startbedrag of bonus). */
   eerste: boolean;
@@ -38,19 +38,21 @@ export function isdeWarmtepomp(x: WpInvoer): WpUit {
 }
 
 export interface IsoUit { bedrag: number; basis: number; bonus: number; m2: number; teKlein: boolean; afgetopt: boolean }
-/** Isolatie, uitvoering 2025 of later. Basis × 2 bij een tweede maatregel (of warmtepomp) binnen 24 maanden ; biobased bonus nooit verdubbeld. */
-export function isdeIsolatie(m: Maatregel, m2: number, opts: { dubbel?: boolean; biobased?: boolean } = {}): IsoUit {
+/** Isolatie, uitvoering 2025 of later. Basis × 2 bij een tweede maatregel (of warmtepomp) binnen 24 maanden ; biobased bonus nooit verdubbeld.
+ *  Uitvoering in 2027 : alleen spouwmuur wijzigt (€ 6 per m², art. 4.5.4 lid 1 d, Staatscourant 2026, 40906). */
+export function isdeIsolatie(m: Maatregel, m2: number, opts: { dubbel?: boolean; biobased?: boolean; jaar?: Jaar } = {}): IsoUit {
   const t = P.isde.isolatie[m];
+  const perM2 = opts.jaar === 2027 && 'per_m2_2027' in t ? t.per_m2_2027 : t.per_m2;
   const teKlein = m2 < t.min;
   const afgetopt = m2 > t.max;
   const opp = teKlein ? 0 : Math.min(m2, t.max);
-  const basis = opp * t.per_m2 * (opts.dubbel ? P.isde.isolatie.factor_dubbel : 1);
+  const basis = opp * perM2 * (opts.dubbel ? P.isde.isolatie.factor_dubbel : 1);
   const bonus = opts.biobased ? opp * t.bio : 0;
   return { bedrag: basis + bonus, basis, bonus, m2: opp, teKlein, afgetopt };
 }
 
 export type Glas = 'hrpp' | 'triple_nieuw';
-/** Glas : 3 tot 45 m². Plaatsing 2027 : voorlopige bedragen, behalve triple in nieuwe kozijnen gekocht uiterlijk 31.12.2026 (bedrag 2026). */
+/** Glas : 3 tot 45 m². Plaatsing 2027 : bedragen 2027, behalve triple in nieuwe kozijnen gekocht uiterlijk 31.12.2026 (bedrag 2026). */
 export function isdeGlas(g: Glas, m2: number, plaatsing: Jaar, gekocht2026: boolean) {
   const teKlein = m2 < P.isde.glas.min;
   const opp = teKlein ? 0 : Math.min(m2, P.isde.glas.max);

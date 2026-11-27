@@ -1,5 +1,5 @@
 {
-  "_lisezmoi": "Tous les paramètres du site (RECETTE §4). Chaque valeur relue sur la source citée le 2026-11-26. ISDE 2027 = voornemen RVO (pagina « ISDE: wat wijzigt er in 2027 », gecontroleerd 12.11.2026), pas la regeling publiée : affiché « voorlopig ». Prix des travaux : aucun barème officiel ; valeurs d'exemple de Milieu Centraal (Kenniscentrum Duurzaam Leven), datées.",
+  "_lisezmoi": "Tous les paramètres du site (RECETTE §4). Chaque valeur relue sur la source citée le 2026-11-26. ISDE 2027 = regeling publiée au Staatscourant 2026, 40906 (27.11.2026, en vigueur le 1.1.2027), relue le 2026-11-27 avec la page RVO « ISDE: wat wijzigt er vanaf 2027 » (gecontroleerd 27.11.2026) : montants 2027 fixés, plus « voorlopig ». Prix des travaux : aucun barème officiel ; valeurs d'exemple de Milieu Centraal (Kenniscentrum Duurzaam Leven), datées.",
   "year": 2026,
   "retrieved_at": "2026-11-26",
   "valid_from": "2026-01-01",
@@ -47,10 +47,20 @@
     "isde_2027": {
       "url": "https://www.rvo.nl/subsidies-financiering/isde/isde-wat-wijzigt-er-2027",
       "label": {
-        "nl": "RVO – ISDE: wat wijzigt er in 2027 (voorgenomen wijzigingen)",
-        "en": "RVO – ISDE: what changes in 2027 (planned changes)"
+        "nl": "RVO – ISDE: wat wijzigt er vanaf 2027",
+        "en": "RVO – ISDE: what changes from 2027"
       },
-      "published": "2026-11-12"
+      "published": "2026-11-27",
+      "retrieved": "2026-11-27"
+    },
+    "stcrt_isde_2027": {
+      "url": "https://www.officielebekendmakingen.nl/stcrt-2026-40906.html",
+      "label": {
+        "nl": "Staatscourant 2026, 40906 – wijziging ISDE per 1 januari 2027",
+        "en": "Government Gazette (Staatscourant) 2026, 40906 – ISDE changes from 1 January 2027"
+      },
+      "published": "2026-11-27",
+      "retrieved": "2026-11-27"
     },
     "meldcode_hybride": {
       "url": "https://www.rvo.nl/meldcodes-warmtepompen/ka20994-itho-daalderop-vincent-v45-hybride",
@@ -194,7 +204,7 @@
     }
   },
   "isde": {
-    "voorlopig_2027": true,
+    "voorlopig_2027": false,
     "opening": {
       "2026": "2026-01-05",
       "2027": "2027-01-05"
@@ -225,7 +235,8 @@
         "min": 10,
         "max": 170,
         "rd": 1.1,
-        "bio": 1.5
+        "bio": 1.5,
+        "per_m2_2027": 6
       },
       "gevel": {
         "per_m2": 20.25,
