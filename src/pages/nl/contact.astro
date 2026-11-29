@@ -6,8 +6,8 @@ import { route } from '../../i18n/routes';
 const lang = 'nl';
 ---
 <PageLayout title={`Contact – ${SITE_NAMES[lang]}`} description="Schrijf de uitgever van Verduurzaamkosten: een gewijzigd bedrag melden, een verkeerd samengevatte regel, een vraag over de methode, de rekenhulp insluiten." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <div class="hero"><header class="mb-4"><h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">Contact</h1></header></div>
   <div class="prose prose-slate max-w-none">
-    <h1>Contact</h1>
     <p>Eén adres, elke week gelezen: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Wij zijn geen installateur en geen RVO: vragen over uw aanvraag of beschikking stelt u aan RVO.</p>
     <h2>Een fout melden</h2>
     <p>Noem het bedrag en de bron die is gewijzigd, of stuur de link van de rekenhulp, die alleen uw invoer bevat. Stuur geen facturen, beschikkingen of persoonsgegevens: die hebben wij niet nodig. Hoe wij een melding behandelen, staat in het <a href={route('editorial', lang)}>redactiebeleid</a>.</p>

@@ -5,8 +5,8 @@ import { route } from '../../i18n/routes';
 const lang = 'en';
 ---
 <PageLayout title={`Editorial policy – ${SITE_NAMES[lang]}`} description="Where our ISDE, insulation and VAT figures come from, who stands behind them, how often they are checked, how 2027 is handled and what happens when one is wrong." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+  <div class="hero"><header class="mb-4"><h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">Editorial policy and corrections</h1></header></div>
   <div class="prose prose-slate max-w-none">
-    <h1>Editorial policy and corrections</h1>
     <p>A wrong amount leads to a wrong decision: buying too early or too late, a grant that turns out lower, a quote that looks dearer than it is. Here is where our figures come from and what we do when one is wrong.</p>
     <h2>Responsibility</h2><p>{AUTHOR_NAME} stands behind every amount, every calculation and every rule summarised here. Report an amount that does not match its source to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
     <h2>Checked sources only</h2>

@@ -129,7 +129,8 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
             </details>
           )}
         </form>
-        <div aria-live="polite" className="rounded-lg bg-navy-50 p-4">
+        {/* Résultat collant à côté d'un formulaire plus haut (MASTERFACTORY §17.2, pas de grand vide) ; collant seulement si l'écran est assez haut. */}
+        <div aria-live="polite" className="rounded-lg bg-navy-50 p-4 sm:self-start sm:top-4 sm:[@media(min-height:640px)]:sticky">
           {attente || !out || out.vide ? (
             <div data-attente className="rounded-lg border border-dashed border-navy-300 bg-white px-4 py-5 text-center text-sm text-navy-600">
               {/* Site : `out.vide` (prix de l'offre encore à saisir, aucune valeur d'exemple sourcée) = même invite que le choix vide. */}
